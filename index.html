@@ -86,6 +86,7 @@ button{font:inherit;color:inherit}
 .yn small{display:block;font-size:12px;font-weight:700;color:var(--red);letter-spacing:.03em}
 .yn b{display:block;font:700 19px Outfit,sans-serif;margin-top:3px}
 .yn span{font-size:13px;color:var(--mute)}
+.ark{width:100%;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;border-color:var(--line)}.ark .ai{width:42px;height:42px;border-radius:12px;background:var(--red);color:#fff;display:grid;place-items:center;flex:none}.ark .ai svg{width:22px;height:22px}
 .yn i{font-style:normal;color:var(--red);font-size:24px}
 .ykp{text-align:center;padding:40px 10px}
 .ykp .ic{width:76px;height:76px;margin:0 auto 16px;border-radius:22px;display:grid;place-items:center;border:1.5px solid var(--ink)}
@@ -423,7 +424,8 @@ function vAna(){
    <a class="ti" href="#quiz"><em>Yakında</em>${IC.quiz}<div><h2>Quizler</h2><small>Sınıf quizleri</small></div></a>
    <a class="ti" href="#ayt"><em>Yeni</em>${IC.ayt}<div><h2>AYT</h2><small>AYT Matematik<br>${AYT.unite} ünite · 2 seviye</small></div><span class="ok" aria-hidden="true">›</span></a>
   </div>
-  <a class="yn" href="${YENI.href}"><span><small>${YENI.ust}</small><b>${esc(YENI.ad)}</b>${esc(YENI.alt)}</span><i aria-hidden="true">›</i></a>`+
+  <a class="yn" href="${YENI.href}"><span><small>${YENI.ust}</small><b>${esc(YENI.ad)}</b>${esc(YENI.alt)}</span><i aria-hidden="true">›</i></a>
+  <button class="yn ark" data-a="arkadas" type="button"><span><small>BİRLİKTE DAHA KOLAY</small><b>Çalışma arkadaşına gönder</b>Zirveye birlikte tırmanın.</span><i class="ai" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></i></button>`+
   (kurIstek?`<button class="ins" data-a="kur" style="margin-top:12px">Uygulamayı telefonuna yükle</button>`:'')+
   `<a class="ins" style="background:#fff;color:#111;border:1.5px solid #e6e6e6;margin-top:10px" href="${IG}" target="_blank" rel="noopener">Instagram: @cekdarhoca</a>`;
 }
@@ -515,8 +517,8 @@ document.addEventListener('click',e=>{
   else if(b.dataset.a==='kapat'){if(history.state&&history.state.sh)history.back();else{sheetKapat();if(location.hash.startsWith('#kitap-'))location.hash='kitaplik'}}
   else if(b.dataset.a==='paylas'){const x=kitaplar().find(k=>k.id===b.dataset.k);if(!x)return;
     const url=location.origin+location.pathname+'#kitap-'+x.id,txt=`CH Akademi · ${x.ust==='AYT MATEMATİK'?'AYT Matematik '+x.ad:x.ad}`;
-    if(navigator.share)navigator.share({title:txt,text:txt,url}).catch(()=>{});
-    else open('https://wa.me/?text='+encodeURIComponent(txt+' '+url),'_blank','noopener')}
+    linkPaylas(txt,txt,url)}
+  else if(b.dataset.a==='arkadas'){linkPaylas('CH Akademi','Matematik artık cebinde! TYT, AYT ve APEX soruları tek uygulamada, ücretsiz.',location.origin+location.pathname)}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&shAcik){if(history.state&&history.state.sh)history.back();else sheetKapat()}});
 function aytBk(v){
@@ -553,6 +555,10 @@ const sure=s=>{s=Math.round(s||0);const sa=Math.floor(s/3600),dk=Math.floor(s%36
 const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 function kitapUnite(k){const a=nrm(k.ad),L=[['polinom',1],['derece',2],['parabol',3],['esitsizlik',4],['fonksiyon',5],['trigonometri',6],['analitik',7],['dizi',9],['logaritma',8],['limit',10],['turev',11],['integral',12],['olasilik',13],['permutasyon',13]];
   for(const [w,n] of L)if(a.includes(w)){let sv=null;try{sv=localStorage.getItem('aytSeviye')}catch(e){}const v=svBul(sv)||AYT.seviyeler[0];return {v,u:v.uniteler.find(x=>x.no===n)}}return null}
+async function linkPaylas(title,text,url){
+  if(navigator.share){try{await navigator.share({title,text,url})}catch(e){}return}
+  try{await navigator.clipboard.writeText(text+' '+url);toast('Link kopyalandı, arkadaşına yapıştırıp gönder.')}catch(e){prompt('Linki kopyala:',url)}
+}
 function toast(m){const e=document.createElement('div');e.className='tst';e.setAttribute('role','status');e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),3200)}
 /* sıra (yanlışlarım / hata defteri / kaydettiklerim) */
 function ctxOku(){try{return JSON.parse(sessionStorage.getItem('chCtx')||'null')}catch(e){return null}}
