@@ -525,7 +525,7 @@ function vTyt(){
   return `<div class="top"><a class="back" href="#"><b>‹</b> Ana sayfa</a><i class="mk" role="img" aria-label="CH Akademi logosu"></i></div>
   <section class="hero" style="padding-top:18px"><h1>TYT</h1><p>TYT Matematik · 20 ünite<br>Konu anlatımı, çözümlü örnekler, konu testleri ve çözümleri</p></section>`+tytBk()+
   `<h2 class="sec" style="margin-top:22px">Ünite ünite</h2><section class="fas" style="padding:4px 14px">`+
-  TYT.uniteler.map(u=>`<div class="un"><b class="no">${u.no}</b><span class="t">${esc(u.ad)}<small>${u.sayfa} sayfa · ${MB(u.boyut)}</small></span>${dlBtn(u.pdf,'CH Akademi TYT '+String(u.no).padStart(2,'0')+' - '+u.ad+'.pdf','İndir')}`).join('')+`</section>`;
+  TYT.uniteler.map(u=>`<div class="un"><b class="no">${u.no}</b><span class="t">${esc(u.ad)}<small>${u.sayfa} sayfa · ${MB(u.boyut)}</small></span>${dlBtn(u.pdf,'CH Akademi TYT '+String(u.no).padStart(2,'0')+' - '+u.ad+'.pdf','İndir')}</div>`).join('')+`</section>`;
 }
 /* ---- APEX ilerleme (öğrencinin telefonunda saklanır) ---- */
 const STAR0='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',STAR1='<svg width="16" height="16" viewBox="0 0 24 24" fill="#f2a516" stroke="#e89a0c" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>';
