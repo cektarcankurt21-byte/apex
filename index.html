@@ -68,6 +68,7 @@ button{font:inherit;color:inherit}
 .ins{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;background:#111;color:#fff;font-weight:600;font-size:15px;margin:8px 0 0;border:0;width:100%;cursor:pointer}
 </style>
 <style>
+.yks{position:relative;overflow:hidden;margin:14px 0 0;background:#111;color:#fff;border-radius:20px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}.yks small{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;color:#ff6b6b}.yks b{display:block;font:900 42px/1 Outfit,Inter,sans-serif;margin-top:6px}.yks b span{font-size:20px;font-weight:700;margin-left:4px}.yks p{margin:6px 0 0;font-size:13px;color:#bdbdbd}.yks svg{width:88px;height:62px;flex:none}.gece .yks{background:#1b1b20;border:1px solid #2b2b31}
 .hi{padding:26px 0 18px}
 .hi h1{font-size:clamp(40px,11vw,52px);font-weight:800;line-height:1}
 .hi p{margin:10px 0 0;color:var(--mute);font-size:15px}
@@ -400,10 +401,22 @@ const ust=()=>`<div class="top"><span class="br"><i class="mk" role="img" aria-l
 let kurIstek=null;
 
 const IC={"apex": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 20 L9 8 L13 14 L16 9 L22 20 Z\"/><path d=\"M14.3 7.2 L16 4.6 L17.7 7.2\" stroke=\"#d42c2c\" stroke-width=\"2.2\"/></svg>", "tyt": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5.5C6.5 4 9.5 4 12 5.5v14c-2.5-1.5-5.5-1.5-8 0zM12 5.5c2.5-1.5 5.5-1.5 8 0v14c-2.5-1.5-5.5-1.5-8 0z\"/></svg>", "quiz": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6h9M11 12h9M11 18h9\"/></svg>", "ayt": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.5 9.5 12 5l9.5 4.5L12 14Z\"/><path d=\"M6.5 11.5v4.3c1.6 1.5 3.4 2.2 5.5 2.2s3.9-.7 5.5-2.2v-4.3\"/><path d=\"M21.5 9.5v5.5\" stroke=\"#d42c2c\" stroke-width=\"2.2\"/><circle cx=\"21.5\" cy=\"16.3\" r=\"1.4\" fill=\"#d42c2c\" stroke=\"none\"/></svg>", "kilit": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></svg>"};
+function yksKart(){
+  const n=new Date(),bugun=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  const tyt=new Date(2027,5,19),ayt=new Date(2027,5,20);
+  const g=Math.round((tyt-bugun)/864e5);
+  const dag='<svg viewBox="0 0 90 62" aria-hidden="true"><path d="M0 62 L30 26 L45 40 L65 8 L90 62Z" fill="#2a2a2a"/><path d="M58 18 L65 8 L72 18" fill="none" stroke="#d42c2c" stroke-width="5" stroke-linejoin="round"/></svg>';
+  let ic;
+  if(g>0) ic=`<small>YKS 2027</small><b>${g}<span>gün</span></b><p>TYT 19 Haziran · AYT 20 Haziran</p>`;
+  else if(g===0) ic=`<small>YKS 2027 · BUGÜN</small><b style="font-size:34px">TYT günü!</b><p>Başarılar, zirve seni bekliyor.</p>`;
+  else if(bugun.getTime()===ayt.getTime()) ic=`<small>YKS 2027 · BUGÜN</small><b style="font-size:34px">AYT günü!</b><p>Son adım, başarılar.</p>`;
+  else return '';
+  return `<div class="yks" role="note" aria-label="YKS geri sayımı"><div>${ic}</div>${dag}</div>`;
+}
 const YENI={ust:'YENİ EKLENDİ',ad:'AYT Matematik',alt:'Orta Düzey · Orta Üstü Düzey · seviyeni sen seç',href:'#ayt'};
 function vAna(){
   const nA=DATA.reduce((s,f)=>s+f.konular.filter(k=>k.q).length,0)*50;
-  return ust()+`<section class="hi"><h1>Bugün ne<br>çalışıyoruz?</h1><p>Soruları çöz, çözümleri gör, PDF'leri indir.</p></section>
+  return ust()+yksKart()+`<section class="hi"><h1>Bugün ne<br>çalışıyoruz?</h1><p>Soruları çöz, çözümleri gör, PDF'leri indir.</p></section>
   <div class="tl">
    <a class="ti" href="#seriler">${IC.apex}<div><h2>APEX</h2><small>AYT zirve serisi<br>${nA} soru</small></div><span class="ok" aria-hidden="true">›</span></a>
    <a class="ti" href="#tyt">${IC.tyt}<div><h2>TYT</h2><small>TYT Matematik<br>20 ünite</small></div><span class="ok" aria-hidden="true">›</span></a>
