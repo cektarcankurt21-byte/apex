@@ -406,7 +406,8 @@ body.gece{--bg:#0e0e10;--ink:#f1f1f3;--mute:#a3a3aa;--line:#2b2b31;--soft:#1b1b2
 .cl-tm{font:800 clamp(64px,20vw,84px)/1 Outfit,sans-serif;letter-spacing:-.03em;text-align:center;margin:10px 0 0;font-variant-numeric:tabular-nums}
 .cl-tm.r{color:#d42c2c}
 .cl-ms{text-align:center;color:var(--mute);margin:8px 0 18px;min-height:24px}
-.cl-ust{display:flex;justify-content:space-between;align-items:center;padding:22px 0 4px;font-size:15px}
+.cl-ust{display:flex;justify-content:space-between;align-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) 0 4px;font-size:15px}
+.cl-ust .cl-tur{margin-top:4px}
 .cl-ust b{font:800 22px Outfit,sans-serif}
 .cl-tur{display:flex;gap:6px;align-items:center;color:var(--mute);font-size:13px}
 .cl-tur i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--line)}
@@ -989,6 +990,8 @@ const CL_KALP='M0 3C-6 -3 -2 -8 0 -4C2 -8 6 -3 0 3Z';
 function clKalpler(x,y){return [[0,0,'#d42c2c',1.6,0],[-38,18,'#ff8a98',1.3,.6],[34,14,'#d42c2c',1.2,1.2],[-18,40,'#ff8a98',1.1,1.7]].map(([dx,dy,c,s,dl])=>`<g class="cl-hr" style="animation-delay:${dl}s"><path d="${CL_KALP}" fill="${c}" transform="translate(${x+dx} ${y+dy}) scale(${s})"/></g>`).join('')}
 const CL_IC={ist:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>',dol:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 6a2 2 0 1 1 2-2M12 6v1L3 15.5a1.5 1.5 0 0 0 1 2.5h16a1.5 1.5 0 0 0 1-2.5L12 7"/></svg>',ses:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>'};
 
+const clGece=()=>`<button class="ay" type="button" data-a="gece" aria-label="Gece modu" aria-pressed="${document.body.classList.contains('gece')}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>`;
+const clUst=geri=>`<div class="top"><a class="back" href="${geri}"><b>‹</b> Çalışma</a>${clGece()}</div>`;
 /* ---- akış ---- */
 function clIlerle(o,canli){const ak=o.ak;if(!ak)return false;const now=Date.now();
   if(['zirve','mbitti','ozet'].includes(ak.f)&&now-(ak.t||now)>3*3600e3){delete o.ak;return true}
@@ -1016,7 +1019,7 @@ function clAnaKart(){const o=clOku();clIlerle(o,false);const H=clHesap(o),g=H.gu
 function vCalis(){const o=clOku();if(clIlerle(o,false))clYaz(o);clO=o;const ak=o.ak,H=clHesap(o),bg=H.gun[clGun(Date.now())];
   const sesBtn=`<button type="button" data-a="clses" class="${Object.keys(clAktif).length?'on':''}" id="cl-sesb">${CL_IC.ses}Ortam sesi</button>`;
   if(!ak){
-    let h=`<div class="cl-h"><h1>Çalışma</h1><div class="oz">Bugün<b>${clSure(bg?bg.dk:0)}</b>${H.seri?H.seri+' gün seri':''}</div></div>`;
+    let h=ust()+`<div class="cl-h" style="padding-top:14px"><h1>Çalışma</h1><div class="oz">Bugün<b>${clSure(bg?bg.dk:0)}</b>${H.seri?H.seri+' gün seri':''}</div></div>`;
     h+=`<div class="cl-seg" role="group" aria-label="Sayaç türü"><button type="button" data-a="clmod" data-k="pomo" aria-pressed="${o.mod==='pomo'}">Pomodoro</button><button type="button" data-a="clmod" data-k="krono" aria-pressed="${o.mod==='krono'}">Kronometre</button></div>`;
     h+=clDag(`<g transform="translate(40 133) scale(1.5)">${clDagci(o.giy)}</g>`);
     h+=`<div class="cl-k">Ne çalışıyorsun?</div><div class="cl-ch">${o.dersler.map(d=>`<button type="button" data-a="clders" data-k="${esc(d)}" aria-pressed="${d===o.ders}">${esc(d)}</button>`).join('')}<button type="button" class="ek" data-a="cldersed">+ Ders</button></div>`;
@@ -1025,26 +1028,26 @@ function vCalis(){const o=clOku();if(clIlerle(o,false))clYaz(o);clO=o;const ak=o
     h+=`<button type="button" class="cl-bt k" data-a="clbasla">Tırmanışa başla</button>`;
     h+=`<div class="cl-gr"><a href="#istatistik">${CL_IC.ist}İstatistik</a><a href="#dolap">${CL_IC.dol}Dolabım</a>${sesBtn}</div>`;
     return h}
-  const ust=(sag)=>`<div class="cl-ust"><b>${esc(ak.ders)}</b>${sag||''}</div>`;
+  const clBaslik=(sag)=>`<div class="cl-ust"><span><b>${esc(ak.ders)}</b><br>${sag||''}</span>${clGece()}</div>`;
   const turlar=()=>ak.mod!=='krono'?`<span class="cl-tur" aria-label="${ak.tur}. tur">${ak.tur}. tur ${Array.from({length:o.ayar.t},(_,i)=>{const t=(ak.tur-1)%o.ayar.t;return `<i class="${i<t||(ak.f!=='calis'&&ak.f!=='mbitti'&&i===t)?'d':i===t?'s':''}"></i>`}).join('')}</span>`:'';
   if(ak.f==='calis'){const kr=ak.mod==='krono';
-    let h=ust(kr?`<span class="cl-tur" id="cl-kamp"></span>`:turlar());
+    let h=clBaslik(kr?`<span class="cl-tur" id="cl-kamp"></span>`:turlar());
     h+=clDag(`<g id="cl-dc" transform="translate(40 133) scale(1.5)">${clDagci(o.giy,ak.dur?'':'cl-bob')}</g>`);
     h+=`<div class="cl-tm" id="cl-t">${kr?clMs(clGecen(ak)):clMs(ak.sure-clGecen(ak))}</div><div class="cl-ms" id="cl-m">${ak.dur?'Duraklattın, dağcı seni bekliyor':'Tırmanış başladı, harika gidiyorsun'}</div>`;
     h+=`<div class="cl-ik"><button type="button" class="cl-bt ${ak.dur?'k':'r'}" data-a="cldur">${ak.dur?'Devam et':'Duraklat'}</button><button type="button" class="cl-bt o" data-a="clbitir">Bitir</button></div>`;
     h+=`<button type="button" class="cl-sb${Object.keys(clAktif).length?' on':''}" data-a="clses" id="cl-sesb">${CL_IC.ses}<span>${Object.keys(clAktif).length?CL_SES.filter(x=>clAktif[x[0]]).map(x=>x[1]).join(' + ')+' çalıyor':'Ortam sesi'}</span></button><p class="cl-ms" style="font-size:13px;margin-top:6px">Uygulamadan çıksan da süre doğru sayar.</p>`;return h}
   if(ak.f==='zirve'||ak.f==='ozet'){const s=o.ot.find(x=>x.id===ak.son)||{dk:0,z:0,ders:ak.ders},kr=ak.f==='ozet';
-    let h=clDag(`<path d="M183 14V-16" style="stroke:var(--ink)" stroke-width="2.2" stroke-linecap="round"/><path d="M183 -16L201 -10 183 -4z" fill="#d42c2c"/><g transform="translate(168 6) scale(1.5)">${clDagci(o.giy,'cl-dans')}</g>${clKalpler(124,30)}`,false);
+    let h=`<div class="cl-ust" style="justify-content:flex-end">${clGece()}</div>`+clDag(`<path d="M183 14V-16" style="stroke:var(--ink)" stroke-width="2.2" stroke-linecap="round"/><path d="M183 -16L201 -10 183 -4z" fill="#d42c2c"/><g transform="translate(168 6) scale(1.5)">${clDagci(o.giy,'cl-dans')}</g>${clKalpler(124,30)}`,false);
     h+=`<div class="cl-zt">${kr?(s.z?s.z+' zirve!':'Aferin!'):'Zirve!'}</div><p class="cl-ms">+${clSure(s.dk)} ${esc(s.ders)} · bugün toplam ${clSure(bg?bg.dk:0)}</p>`;
     h+=`<div class="cl-nt"><div style="font-weight:600">Ne yaptın? <span style="color:var(--mute);font-weight:400">(istersen)</span></div><div class="cl-ch" style="margin-top:10px">${CL_ETK.map(e=>`<button type="button" data-a="cletk" data-k="${e}" aria-pressed="${s.etk===e}">${e}</button>`).join('')}</div><label class="sr" for="cl-not" style="position:absolute;left:-9999px">Not</label><input id="cl-not" maxlength="120" placeholder="Örn. Türev · 20 soru, 3 yanlış" value="${esc(s.not||'')}" autocomplete="off"></div>`;
     if(kr)h+=`<button type="button" class="cl-bt k" data-a="clbitti">Tamam</button>`;
     else{const uz=ak.tur%o.ayar.t===0;h+=`<button type="button" class="cl-bt k" data-a="clmola">${uz?o.ayar.u:o.ayar.m} dk ${uz?'uzun ':''}mola ver</button><button type="button" class="cl-bt o" data-a="clgec">Molayı geç, ${ak.tur+1}. tura başla</button><button type="button" class="cl-lk" data-a="clbitti">Bugünlük bu kadar</button>`}
     return h}
-  if(ak.f==='mola'){let h=ust(turlar());
+  if(ak.f==='mola'){let h=clBaslik(turlar());
     h+=`<svg class="cl-dag" viewBox="0 -24 258 174" aria-hidden="true"><path d="M0 150 L60 92 L95 118 L150 70 L258 150Z" style="fill:var(--soft)"/><path class="m" d="M150 140 L178 98 L206 140Z"/><path d="M178 98V140" stroke="#d42c2c" stroke-width="3"/><g transform="translate(112 124) scale(1.5)">${clDagci(o.giy)}</g><rect x="128" y="128" width="10" height="11" rx="2" fill="#d42c2c"/><path d="M138 131q5 1 0 6" fill="none" stroke="#d42c2c" stroke-width="2"/><path class="cl-zz" d="M131 122q-3-5 0-9M135 122q-3-5 0-9" fill="none" stroke="#bbb" stroke-width="1.5"/><text class="cl-zz" x="92" y="104" font-family="Outfit" font-weight="800" font-size="13" style="fill:var(--ink)">z</text><text class="cl-zz" x="100" y="92" font-family="Outfit" font-weight="800" font-size="10" style="fill:var(--ink);animation-delay:.5s">z</text></svg>`;
     h+=`<div class="cl-tm r" id="cl-t">${clMs(ak.sure-clGecen(ak))}</div><div class="cl-ms">${ak.uz?'Uzun mola · iyice dinlen':'Mola · dağcı çay içiyor'}</div>`;
     h+=`<button type="button" class="cl-bt o" data-a="clgec">Molayı bitir, ${ak.tur+1}. tura geç</button><button type="button" class="cl-lk" data-a="clbitti">Bugünlük bu kadar</button>`;return h}
-  if(ak.f==='mbitti'){let h=ust(turlar());
+  if(ak.f==='mbitti'){let h=clBaslik(turlar());
     h+=clDag(`<g transform="translate(40 133) scale(1.5)">${clDagci(o.giy,'cl-bob')}</g>`);
     h+=`<div class="cl-zt" style="font-size:34px">Mola bitti!</div><p class="cl-ms">Dağcı hazır, ${ak.tur}. tura başlayalım mı?</p><button type="button" class="cl-bt k" data-a="clbasla">${ak.tur}. tura başla</button><button type="button" class="cl-lk" data-a="clbitti">Bugünlük bu kadar</button>`;return h}
   delete o.ak;clYaz(o);return vCalis()}
@@ -1072,7 +1075,7 @@ function clDersKart(top){const L=Object.entries(top).filter(x=>x[1]>=1).sort((a,
 function clSesListe(l){if(!l.length)return `<p class="cl-bos">Bu gün çalışma yok.</p>`;
   return `<ul class="cl-ss">${l.slice().sort((a,b)=>a.b-b.b).map(s=>`<li><time>${clSaat(s.b)}</time><span style="flex:1"><b style="font-weight:600">${esc(s.ders)}</b> · ${clSure(s.dk)}${s.z?` · ${s.z} zirve`:''}${s.etk||s.not?`<em>${esc([s.etk,s.not].filter(Boolean).join(' · '))}</em>`:''}</span></li>`).join('')}</ul>`}
 function vIst(){const o=clOku(),H=clHesap(o),bug=new Date(),P=clPer;
-  let h=`<div class="top"><a class="back" href="#calis"><b>‹</b> Çalışma</a><i class="mk" role="img" aria-label="CH Akademi logosu"></i></div><div class="lh"><h1>İstatistik</h1></div>`;
+  let h=clUst('#calis')+`<div class="lh"><h1>İstatistik</h1></div>`;
   if(!o.ot.length)return h+`<svg class="cl-dag" style="max-width:260px" viewBox="0 -24 258 174" aria-hidden="true"><path class="m" d="M10 150 L95 48 L125 82 L168 18 L248 150Z"/><path class="zr" d="M156 36 L168 18 L180 36" fill="none" stroke-width="5"/><g transform="translate(40 133) scale(1.5)">${clDagci(o.giy)}</g></svg><p class="cl-bos">Henüz kayıt yok. İlk zirvene çıkınca istatistiklerin burada görünecek.</p><a class="cl-bt k" href="#calis">Tırmanışa başla</a>`;
   h+=`<div class="cl-seg" role="group" aria-label="Dönem">${[['gun','Gün'],['hafta','Hafta'],['ay','Ay']].map(([k,a])=>`<button type="button" data-a="clper" data-k="${k}" aria-pressed="${P.t===k}">${a}</button>`).join('')}</div>`;
   let bas,bit,etk,dersTop={},dk=0,z=0;
@@ -1101,7 +1104,7 @@ function vIst(){const o=clOku(),H=clHesap(o),bug=new Date(),P=clPer;
 
 /* ---- dolap ---- */
 function vDolap(){const o=clOku(),H=clHesap(o);
-  let h=`<div class="top"><a class="back" href="#calis"><b>‹</b> Çalışma</a><i class="mk" role="img" aria-label="CH Akademi logosu"></i></div><div class="lh"><h1>Dolabım</h1><p>Çalıştıkça dağcına yeni şeyler açılır.</p></div>`;
+  let h=clUst('#calis')+`<div class="lh"><h1>Dolabım</h1><p>Çalıştıkça dağcına yeni şeyler açılır.</p></div>`;
   h+=`<svg viewBox="-34 -38 68 64" style="display:block;width:170px;margin:4px auto 10px" aria-hidden="true"><ellipse cx="0" cy="13" rx="14" ry="2.5" style="fill:var(--soft)"/><g transform="scale(1.35)">${clDagci(o.giy,'cl-bob')}</g></svg>`;
   const kart=(it,tur)=>{const k=clKilit(it,H),on=tur==='s'?o.giy.s===it.k:(o.giy.a||[]).includes(it.k),g=tur==='s'?{s:it.k,a:[]}:{s:o.giy.s,a:[it.k]};
     return `<button type="button" data-a="clgiy" data-k="${it.k}" data-t="${tur}" aria-pressed="${on}"${k.ok?'':' class="kl" aria-disabled="true"'}><svg viewBox="-16 -20 32 30" aria-hidden="true">${clDagci(g)}</svg>${esc(it.ad)}<small>${k.ok?(on?'giyildi':'giy'):'🔒 '+k.txt+' · '+k.p}</small></button>`};
