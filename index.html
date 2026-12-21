@@ -400,9 +400,6 @@ body.gece{--bg:#0e0e10;--ink:#f1f1f3;--mute:#a3a3aa;--line:#2b2b31;--soft:#1b1b2
 .cl-gr a,.cl-gr button{display:flex;flex-direction:column;align-items:center;gap:6px;border:1.5px solid var(--ink);border-radius:18px;padding:14px 6px;background:none;color:var(--ink);font:600 13px Outfit,sans-serif;cursor:pointer;position:relative}
 .cl-gr svg{width:26px;height:26px}
 .cl-gr .on::after{content:"";position:absolute;top:8px;right:10px;width:8px;height:8px;border-radius:50%;background:#d42c2c}
-.cl-sb{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px auto 0;border:1.5px solid var(--line);border-radius:999px;background:none;color:var(--ink);padding:9px 16px;font:600 14px Outfit,sans-serif;cursor:pointer}
-.cl-sb svg{width:20px;height:20px}
-.cl-sb.on{border-color:#d42c2c;color:#d42c2c}
 .cl-tm{font:800 clamp(64px,20vw,84px)/1 Outfit,sans-serif;letter-spacing:-.03em;text-align:center;margin:10px 0 0;font-variant-numeric:tabular-nums}
 .cl-tm.r{color:#d42c2c}
 .cl-ms{text-align:center;color:var(--mute);margin:8px 0 18px;min-height:24px}
@@ -425,16 +422,6 @@ body.gece{--bg:#0e0e10;--ink:#f1f1f3;--mute:#a3a3aa;--line:#2b2b31;--soft:#1b1b2
 .cl-nt{border:1.5px solid var(--line);border-radius:18px;padding:12px;margin:6px 0 14px}
 .cl-nt input{width:100%;box-sizing:border-box;border:1.5px solid var(--ink);border-radius:12px;padding:11px 12px;font:15px Inter,sans-serif;background:var(--bg);color:var(--ink);margin-top:10px}
 .cl-nt .cl-ch button{padding:6px 12px;font-size:13px}
-.cl-snd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.cl-snd button{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:16px;padding:12px;text-align:left;background:none;color:var(--ink);font:13px Inter,sans-serif;cursor:pointer}
-.cl-snd button b{display:block;font:600 15px Outfit,sans-serif}
-.cl-snd button small{color:var(--mute)}
-.cl-snd button[aria-pressed=true]{border-color:#d42c2c;background:#fff5f5}
-.gece .cl-snd button[aria-pressed=true]{background:#2a1515}
-.cl-snd svg{width:24px;height:24px;display:block;margin-bottom:4px}
-.cl-snd button[aria-pressed=true] svg{color:#d42c2c}
-.cl-vol{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--mute)}
-.cl-vol input{flex:1;accent-color:#d42c2c}
 .cl-stp{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
 .cl-stp div{display:flex;align-items:center;gap:12px}
 .cl-stp button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);background:none;color:var(--ink);font:600 20px Inter,sans-serif;cursor:pointer}
@@ -941,7 +928,6 @@ const CL_DERS0=['Matematik','Geometri','Türkçe','Fizik','Kimya','Biyoloji','Ta
 const CL_ETK=['Soru çözdüm','Konu çalıştım','Tekrar','Deneme'];
 const CL_SAPKA=[{k:'kirmizi',ad:'Kırmızı bere'},{k:'pembe',ad:'Pembe bere',z:10},{k:'beyaz',ad:'Beyaz bere',z:30},{k:'kep',ad:'Mezuniyet kepi',z:100},{k:'tac',ad:'Taç',z:200}];
 const CL_AKS=[{k:'gozluk',ad:'Gözlük',z:5},{k:'fiyonk',ad:'Fiyonk',z:20},{k:'atki',ad:'Atkı',seri:7},{k:'gunes',ad:'Güneş gözlüğü',saat:50}];
-const CL_SES=[['yagmur','Yağmur','pencerede yağmur','<path d="M7 15a5 5 0 1 1 1-9.9A6 6 0 0 1 19 8a4 4 0 0 1-1 7.9"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/>'],['somine','Şömine','çıtırdayan ateş','<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-6 1 1 2 2 2 4 1-2 1-5 1-8z"/>'],['deniz','Deniz','kıyıya vuran dalga','<path d="M3 10c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>'],['orman','Orman','rüzgar ve kuşlar','<path d="M8 3l-5 8h3l-3 5h10l-3-5h3zM8 16v5M17 8l-3 5h2l-2 4h6l-2-4h2zM17 17v4"/>'],['kafe','Kafe','uğultu ve fincanlar','<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h2a2.5 2.5 0 0 1 0 5h-2M8 3v3M12 3v3"/>'],['odak','Odak','derin uğultu','<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>']];
 const CL_AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 const CL_GUN=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
 const CL_KG=['Pt','Sa','Ça','Pe','Cu','Ct','Pz'];
@@ -997,7 +983,7 @@ const CL_YOL='M40 146 C70 130 80 120 100 112 S130 100 135 84 S150 60 168 22';
 function clDag(ic,yol){return `<svg class="cl-dag" viewBox="0 -24 258 174" aria-hidden="true"><path class="m" d="M10 150 L95 48 L125 82 L168 18 L248 150Z"/><path class="zr" d="M156 36 L168 18 L180 36" fill="none" stroke-width="5" stroke-linejoin="round"/>${yol!==false?`<path id="cl-yol" class="y" d="${CL_YOL}" fill="none" stroke-width="2" stroke-dasharray="3 5" opacity=".7"/>`:''}${ic}</svg>`}
 const CL_KALP='M0 3C-6 -3 -2 -8 0 -4C2 -8 6 -3 0 3Z';
 function clKalpler(x,y){return [[0,0,'#d42c2c',1.6,0],[-38,18,'#ff8a98',1.3,.6],[34,14,'#d42c2c',1.2,1.2],[-18,40,'#ff8a98',1.1,1.7]].map(([dx,dy,c,s,dl])=>`<g class="cl-hr" style="animation-delay:${dl}s"><path d="${CL_KALP}" fill="${c}" transform="translate(${x+dx} ${y+dy}) scale(${s})"/></g>`).join('')}
-const CL_IC={ist:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>',dol:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 6a2 2 0 1 1 2-2M12 6v1L3 15.5a1.5 1.5 0 0 0 1 2.5h16a1.5 1.5 0 0 0 1-2.5L12 7"/></svg>',ses:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>'};
+const CL_IC={ist:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>',dol:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 6a2 2 0 1 1 2-2M12 6v1L3 15.5a1.5 1.5 0 0 0 1 2.5h16a1.5 1.5 0 0 0 1-2.5L12 7"/></svg>'};
 
 const clGece=()=>`<button class="ay" type="button" data-a="gece" aria-label="Gece modu" aria-pressed="${document.body.classList.contains('gece')}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>`;
 const clUst=geri=>`<div class="top"><a class="back" href="${geri}"><b>‹</b> Çalışma</a>${clGece()}</div>`;
@@ -1026,7 +1012,6 @@ function clAnaKart(){const o=clOku();clIlerle(o,false);const H=clHesap(o),g=H.gu
   else{b='Çalışmaya başla';a='Minik dağcı seni bekliyor'}
   return `<a class="cl-ana" href="#calis"><svg viewBox="0 -24 258 174" aria-hidden="true"><path style="fill:var(--ink)" d="M10 150 L95 48 L125 82 L168 18 L248 150Z"/><path d="M156 36 L168 18 L180 36" fill="none" stroke="#d42c2c" stroke-width="7" stroke-linejoin="round"/><g transform="translate(60 112) scale(2.6)">${clDagci(o.giy)}</g></svg><span><b>${b}</b>${a}</span><i aria-hidden="true">›</i></a>`}
 function vCalis(){const o=clOku();if(clIlerle(o,false))clYaz(o);clO=o;const ak=o.ak,H=clHesap(o),bg=H.gun[clGun(Date.now())];
-  const sesBtn=`<button type="button" data-a="clses" class="${Object.keys(clAktif).length?'on':''}" id="cl-sesb">${CL_IC.ses}Ortam sesi</button>`;
   if(!ak){
     let h=ust()+`<div class="cl-h" style="padding-top:14px"><h1>Çalışma</h1><div class="oz">Bugün<b>${clSure(bg?bg.dk:0)}</b>${H.seri?H.seri+' gün seri':''}</div></div>`;
     h+=`<div class="cl-seg" role="group" aria-label="Sayaç türü"><button type="button" data-a="clmod" data-k="pomo" aria-pressed="${o.mod==='pomo'}">Pomodoro</button><button type="button" data-a="clmod" data-k="krono" aria-pressed="${o.mod==='krono'}">Kronometre</button></div>`;
@@ -1063,19 +1048,19 @@ function vCalis(){const o=clOku();if(clIlerle(o,false))clYaz(o);clO=o;const ak=o
   delete o.ak;clYaz(o);return vCalis()}
 let clWL=null;
 async function clUyanik(on){try{if(on&&!clWL&&navigator.wakeLock){clWL=await navigator.wakeLock.request('screen');clWL.addEventListener('release',()=>{clWL=null})}else if(!on&&clWL){const w=clWL;clWL=null;await w.release()}}catch(e){}}
-function clKur(){clearInterval(clTikId);const ak=clO&&clO.ak;clUyanik(!!(clO&&clO.ekran&&ak&&((ak.f==='calis'&&!ak.dur)||ak.f==='mola')));clMedya();
+function clKur(){clearInterval(clTikId);const ak=clO&&clO.ak;clUyanik(!!(clO&&clO.ekran&&ak&&((ak.f==='calis'&&!ak.dur)||ak.f==='mola')));
   if(ak&&(ak.f==='calis'||ak.f==='mola')){clGuncelle();clTikId=setInterval(clGuncelle,250)}else document.title=clBasTitle;
   const n=$('#cl-not');if(n)n.addEventListener('change',()=>{const o=clOku(),s=o.ot.find(x=>x.id===(o.ak&&o.ak.son));if(s){s.not=n.value.trim().slice(0,120);clYaz(o)}})}
 function clGuncelle(){const o=clO,ak=o&&o.ak;if(!ak||!$('#cl-t')){clearInterval(clTikId);document.title=clBasTitle;return}
   if(clIlerle(o,true)){clYaz(o);clCal(ak.f==='calis');clearInterval(clTikId);$('#app').innerHTML=vCalis();clKur();scrollTo(0,0);return}
-  const g=clGecen(ak),kr=ak.mod==='krono'&&ak.f==='calis';clMedya();
+  const g=clGecen(ak),kr=ak.mod==='krono'&&ak.f==='calis';
   const t=kr?clMs(g):clMs(ak.sure-g);$('#cl-t').textContent=t;document.title=t+' · '+(ak.f==='mola'?'Mola':ak.ders);
   if(ak.f==='calis'){const yol=$('#cl-yol'),dc=$('#cl-dc'),z=o.ayar.c*60000;if(yol&&dc){const p=kr?(g%z)/z:Math.min(1,g/ak.sure),L=yol.getTotalLength(),q=yol.getPointAtLength(L*p);dc.setAttribute('transform',`translate(${q.x.toFixed(1)} ${(q.y-13).toFixed(1)}) scale(1.5)`)}
     if(kr){const k=Math.floor(g/z),e=$('#cl-kamp'),m=$('#cl-m');if(e)e.textContent=k?k+' zirve':'';if(m&&!ak.dur)m.textContent=k?k+(k>1?' zirveye':'. zirveye')+' çıktın, devam!':'Tırmanış başladı, harika gidiyorsun'}
     const m=$('#cl-m');if(m&&!ak.dur&&!kr){const p=g/ak.sure;m.textContent=p<.15?'Tırmanış başladı, harika gidiyorsun':p<.5?'Adım adım yükseliyorsun':p<.8?'Yarıyı geçtin, zirve görünüyor':'Son metreler, az kaldı!'}}}
-/* ---- ses: her şey gerçek ses dosyası (WAV) olarak çalınır; kilit ekranı kartı ve arka planda çalma için gerekli ---- */
+/* ---- zil: süre bitince çalan kısa ses (WAV) ---- */
 const CL_SR=22050,CL_SUS='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQAAAAA=';
-let clMedyaSon='',clZilEl=null,clZilUrl=null;const clWav={};
+let clZilEl=null,clZilUrl=null;
 function clWavYap(buf){const d=buf.getChannelData(0),n=d.length,sr=buf.sampleRate,ab=new ArrayBuffer(44+n*2),v=new DataView(ab);let p=0;const s=t=>{for(const c of t)v.setUint8(p++,c.charCodeAt(0))};
   s('RIFF');v.setUint32(p,36+n*2,true);p+=4;s('WAVEfmt ');v.setUint32(p,16,true);p+=4;v.setUint16(p,1,true);p+=2;v.setUint16(p,1,true);p+=2;v.setUint32(p,sr,true);p+=4;v.setUint32(p,sr*2,true);p+=4;v.setUint16(p,2,true);p+=2;v.setUint16(p,16,true);p+=2;s('data');v.setUint32(p,n*2,true);p+=4;
   let mx=0;for(let i=0;i<n;i++)mx=Math.max(mx,Math.abs(d[i]));const k=mx>.95?.95/mx:1;for(let i=0;i<n;i++){v.setInt16(p,Math.max(-1,Math.min(1,d[i]*k))*32767,true);p+=2}
@@ -1134,44 +1119,6 @@ function vDolap(){const o=clOku(),H=clHesap(o);
   h+=`<h2 class="sec" style="font-size:17px;margin-top:20px">Aksesuarlar</h2><div class="cl-dp">${CL_AKS.map(it=>kart(it,'a')).join('')}</div>`;
   return h}
 
-/* ---- ortam sesleri: telefonda bir kez üretilir, 48 sn'lik döngülü ses dosyası olarak çalınır ---- */
-const clAktif={};const CL_D=40;
-function clSesUret(k){if(clWav[k])return clWav[k];const D=CL_D,X=1.5,c=clOff(D+X);if(!c)return Promise.resolve(null);const sr=CL_SR;
-  const nb=(t,sec)=>{const n=sr*sec,b=c.createBuffer(1,n,sr),d=b.getChannelData(0);let l=0,b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;if(t==='white')d[i]=w;else if(t==='brown'){l=(l+.02*w)/1.02;d[i]=l*3.5}else{b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;d[i]=(b0+b1+b2+b3+b4+b5+b6+w*.5362)*.11;b6=w*.115926}}return b};
-  const B={white:nb('white',7),pink:nb('pink',7),brown:nb('brown',7)},R=Math.random;
-  const flt=(t,f,q)=>{const x=c.createBiquadFilter();x.type=t;x.frequency.value=f;if(q)x.Q.value=q;return x},gn=v=>{const g=c.createGain();g.gain.value=v;return g};
-  const loop=(t,...fs)=>{const s=c.createBufferSource();s.buffer=B[t];s.loop=true;s.start(0,R()*5);let x=s;fs.forEach(f=>{x.connect(f);x=f});x.connect(c.destination);return s};
-  const burst=(T,dur,f,t,g)=>{const s=c.createBufferSource();s.buffer=B.white;const fl=flt(t,f,t==='bandpass'?2:0),a=c.createGain();a.gain.setValueAtTime(0,T);a.gain.linearRampToValueAtTime(g,T+.002);a.gain.exponentialRampToValueAtTime(.0001,T+dur);s.connect(fl).connect(a).connect(c.destination);s.start(T,R()*5);s.stop(T+dur+.05)};
-  const ton=(T,f,f2,dur,g)=>{const o=c.createOscillator(),a=c.createGain();o.frequency.setValueAtTime(f,T);o.frequency.exponentialRampToValueAtTime(f2,T+dur*.8);a.gain.setValueAtTime(0,T);a.gain.linearRampToValueAtTime(g,T+.01);a.gain.exponentialRampToValueAtTime(.0001,T+dur);o.connect(a).connect(c.destination);o.start(T);o.stop(T+dur+.05)};
-  const her=(fn,mn,mx)=>{for(let T=mn*R();T<D+X-.6;T+=mn+R()*(mx-mn))fn(T)};
-  const katman=(mn,mx,kac,durA,durB,gA,gB,...fs)=>{const n=Math.round(sr*(D+X)),b=c.createBuffer(1,n,sr),d=b.getChannelData(0);
-    for(let T=mn*R();T<D+X-.1;T+=mn+R()*(mx-mn)){const m=kac();for(let j=0;j<m;j++){const s0=Math.round((T+j*.006)*sr),L=Math.round((durA+R()*(durB-durA))*sr),g=gA+R()*(gB-gA),k=5/L;for(let i=0;i<L&&s0+i<n;i++)d[s0+i]+=(R()*2-1)*g*Math.exp(-k*i)}}
-    const s=c.createBufferSource();s.buffer=b;let x=s;fs.forEach(f=>{x.connect(f);x=f});x.connect(c.destination);s.start(0)};
-  if(k==='yagmur'){loop('pink',flt('highpass',400),flt('lowpass',5000),gn(.55));loop('brown',flt('lowpass',300),gn(.25));katman(.03,.07,()=>(R()<.7?1:0)+(R()<.5?1:0),.012,.04,.12,.4,flt('bandpass',3500,.6))}
-  else if(k==='somine'){loop('brown',flt('lowpass',450),gn(.7));katman(.04,.35,()=>R()<.2?3:1,.003,.022,.2,.7,flt('highpass',1500))}
-  else if(k==='deniz'){const g=gn(.12),f=flt('lowpass',400);loop('pink',f,g);const P=8;for(let T=0;T<D+X;T+=P){g.gain.setValueAtTime(.12,T);g.gain.linearRampToValueAtTime(.9,T+3.5);g.gain.linearRampToValueAtTime(.12,T+P);f.frequency.setValueAtTime(400,T);f.frequency.linearRampToValueAtTime(1800,T+3.5);f.frequency.linearRampToValueAtTime(400,T+P)}}
-  else if(k==='orman'){const bp=flt('bandpass',500,.7);loop('white',bp,gn(.18));for(let T=0;T<D+X;T+=2.2)bp.frequency.linearRampToValueAtTime(300+R()*700,T+2.2);her(T=>{const b=2800+R()*1800,m=2+Math.floor(R()*4);let t=T;for(let i=0;i<m;i++){ton(t,b+R()*400,b+(R()<.5?-900:900),.09+R()*.06,.06);t+=.09+R()*.06}},1.2,4.2)}
-  else if(k==='kafe'){const g=gn(.55);loop('brown',flt('bandpass',450,.8),g);loop('pink',flt('lowpass',1200),gn(.08));for(let T=0;T<D+X;T+=1.4)g.gain.linearRampToValueAtTime(.4+R()*.35,T+1.4);her(T=>{const f=2200+R()*1400;ton(T,f,f*.99,.5,.035);ton(T,f*2.7,f*2.68,.3,.015)},2.5,7)}
-  else loop('brown',flt('lowpass',900),gn(.75));
-  return clWav[k]=c.startRendering().then(b=>{const d=b.getChannelData(0),n=Math.round(D*sr),x=Math.round(X*sr),o=c.createBuffer?null:null;
-    const out=new AudioBuffer({length:n,sampleRate:sr,numberOfChannels:1}),od=out.getChannelData(0);od.set(d.subarray(0,n));for(let i=0;i<x;i++){const a=i/x;od[i]=d[n+i]*(1-a)+d[i]*a}return clWavYap(out)}).catch(()=>{delete clWav[k];return null})}
-function clSesYap(k,vol){const el=new Audio();el.loop=true;el.src=CL_SUS;el.volume=vol;const p=el.play();if(p)p.catch(()=>{});const a={el,on:true};clAktif[k]=a;
-  clSesUret(k).then(u=>{if(!u||!a.on)return;el.src=u;el.loop=true;el.volume=vol;el.play().then(()=>{clMedyaSon='';clMedya()}).catch(()=>{})});clOturum();return true}
-function clOturum(){if(!('mediaSession' in navigator))return;try{const ms=navigator.mediaSession;ms.playbackState=Object.keys(clAktif).length?'playing':'none';
-  ms.setActionHandler('pause',()=>{Object.keys(clAktif).forEach(clSesDur);clSesYenile()});ms.setActionHandler('stop',()=>{Object.keys(clAktif).forEach(clSesDur);clSesYenile()});ms.setActionHandler('play',()=>{Object.values(clAktif).forEach(a=>a.el.play().catch(()=>{}))})}catch(e){}
-  if(!Object.keys(clAktif).length){try{navigator.mediaSession.metadata=null}catch(e){}clMedyaSon=''}}
-function clMedya(){if(!Object.keys(clAktif).length||!('mediaSession' in navigator)||!window.MediaMetadata)return;const o=clO||clOku(),ak=o.ak,ses=CL_SES.filter(x=>clAktif[x[0]]).map(x=>x[1]).join(' + ')+' sesi';let b,a;
-  if(ak&&ak.f==='calis'){const g=clGecen(ak);if(ak.mod==='krono'){b='Dağcı tırmanıyor · '+Math.floor(g/60000)+' dk';}else{const k=Math.ceil((ak.sure-g)/60000);b=(ak.dur?'Duraklatıldı · ':'Dağcı tırmanıyor · ')+(k>1?k+' dk kaldı':'son dakika')}a=ak.ders+' · '+ses}
-  else if(ak&&ak.f==='mola'){const k=Math.ceil((ak.sure-clGecen(ak))/60000);b='Mola · '+(k>1?k+' dk kaldı':'son dakika');a='Dağcı çay içiyor · '+ses}
-  else if(ak&&ak.f==='zirve'){b='Zirve! Süre bitti';a='+'+o.ayar.c+' dk '+ak.ders+' · mola zamanı'}
-  else if(ak&&ak.f==='mbitti'){b='Mola bitti';a='Yeni tura başlama zamanı'}
-  else{b='CH Akademi · Çalışma';a=ses}
-  const k=b+'|'+a;if(k===clMedyaSon)return;clMedyaSon=k;try{navigator.mediaSession.metadata=new MediaMetadata({title:b,artist:a,album:'CH Akademi',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'},{src:'icon-192.png',sizes:'192x192',type:'image/png'}]})}catch(e){}}
-function clSesDur(k){const a=clAktif[k];if(!a)return;a.on=false;try{a.el.pause();a.el.removeAttribute('src');a.el.load()}catch(e){}delete clAktif[k];clOturum()}
-function clSesHtml(){const o=clOku();return `<h2>Ortam sesi</h2><p style="color:var(--mute);margin:4px 0 14px;font-size:14px">Dokun ve dinle, istersen karıştır. Kulaklıkla daha güzel.</p><div class="cl-snd">${CL_SES.map(([k,ad,al,ic])=>{const v=o.ses[k]??70,on=!!clAktif[k];return `<div><button type="button" data-a="clsesk" data-k="${k}" aria-pressed="${on}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg><b>${ad}</b><small>${al}</small></button>${on?`<div class="cl-vol"><label for="clv-${k}">Ses</label><input type="range" id="clv-${k}" data-k="${k}" min="0" max="100" step="1" value="${v}"></div>`:''}</div>`}).join('')}</div>${Object.keys(clAktif).length?`<button type="button" class="cl-bt k" style="margin-top:14px" data-a="clsesdur">Hepsini durdur</button>`:''}`}
-function clSesYenile(){const s=$('#sh .sh');if(s&&s.querySelector('.cl-snd')){const sc=s.scrollTop;s.querySelectorAll(':scope>*:not(.tut):not(.kapat)').forEach(x=>x.remove());s.insertAdjacentHTML('beforeend',clSesHtml());s.scrollTop=sc}
-  const b=$('#cl-sesb');if(b)b.classList.toggle('on',Object.keys(clAktif).length>0);const sp=$('#cl-sesb span');if(sp&&b.classList.contains('cl-sb'))sp.textContent=Object.keys(clAktif).length?CL_SES.filter(x=>clAktif[x[0]]).map(x=>x[1]).join(' + ')+' çalıyor':'Ortam sesi'}
-document.addEventListener('input',e=>{const t=e.target;if(t.id&&t.id.startsWith('clv-')){const k=t.dataset.k,v=+t.value;if(clAktif[k])clAktif[k].el.volume=v/100;const o=clOku();o.ses[k]=v;clYaz(o)}});
 
 /* ---- sayfalar arası pencereler ---- */
 function clDersHtml(){const o=clOku();return `<h2>Dersler</h2><div class="cl-in"><label for="cl-yd" style="position:absolute;left:-9999px">Yeni ders</label><input id="cl-yd" maxlength="24" placeholder="Yeni ders adı" autocomplete="off"><button type="button" data-a="cldersek">Ekle</button></div><div>${o.dersler.map((d,i)=>`<div class="cl-dl"><span>${esc(d)}</span>${o.dersler.length>1?`<button type="button" data-a="cldersil" data-k="${i}" aria-label="${esc(d)} sil">×</button>`:''}</div>`).join('')}</div>`}
@@ -1194,9 +1141,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   else if(a==='clgec'){const tur=o.ak?o.ak.tur+1:1,d=o.ak?o.ak.ders:o.ders;o.ders=d;o.ak={tur};clBasla(o,'calis');o.ak.tur=tur;o.ak.ders=d;clYaz(o);clYenile()}
   else if(a==='clbitti'){delete o.ak;clYaz(o);clYenile()}
   else if(a==='cletk'){const s=o.ot.find(x=>x.id===(o.ak&&o.ak.son));if(!s)return;s.etk=s.etk===k?'':k;clYaz(o);document.querySelectorAll('[data-a=cletk]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===s.etk))}
-  else if(a==='clses'){pencere(clSesHtml())}
-  else if(a==='clsesk'){if(clAktif[k])clSesDur(k);else clSesYap(k,(o.ses[k]??70)/100);clMedyaSon='';clMedya();clSesYenile()}
-  else if(a==='clsesdur'){Object.keys(clAktif).forEach(clSesDur);clSesYenile()}
   else if(a==='clekran'){o.ekran=!o.ekran;clYaz(o);b.setAttribute('aria-checked',o.ekran);if(!o.ekran)clUyanik(false)}
   else if(a==='cldersed'){pencere(clDersHtml());setTimeout(()=>{const i=$('#cl-yd');if(i)i.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();$('[data-a=cldersek]').click()}})},0)}
   else if(a==='cldersek'){const i=$('#cl-yd'),v=(i&&i.value||'').trim().replace(/\s+/g,' ').slice(0,24);if(!v)return;
