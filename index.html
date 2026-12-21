@@ -949,8 +949,9 @@ let clO=null,clTikId=0,clPer={t:'hafta',off:0},clBasTitle=document.title;
 function clOku(){let o={};try{o=JSON.parse(localStorage.getItem('chCalis')||'{}')}catch(e){}
   if(!Array.isArray(o.dersler)||!o.dersler.length)o.dersler=CL_DERS0.slice();
   if(!o.v){o.dersler=o.dersler.filter(d=>d!=='Felsefe'&&d!=='Din Kültürü');if(!o.dersler.length)o.dersler=CL_DERS0.slice();o.v=2}
+  if(o.v<3){if(o.ayar&&o.ayar.c===25)o.ayar.c=40;o.v=3}
   if(!o.ders||!o.dersler.includes(o.ders))o.ders=o.dersler[0];
-  o.ayar=Object.assign({c:25,m:5,u:15,t:4},o.ayar||{});o.mod=o.mod==='krono'?'krono':'pomo';
+  o.ayar=Object.assign({c:40,m:5,u:15,t:4},o.ayar||{});o.mod=o.mod==='krono'?'krono':'pomo';
   o.ot=Array.isArray(o.ot)?o.ot:[];o.ekran=o.ekran!==false;o.giy=Object.assign({s:'kirmizi',a:[]},o.giy||{});o.ses=o.ses||{};return o}
 function clYaz(o){try{localStorage.setItem('chCalis',JSON.stringify(o))}catch(e){toast('Kaydedilemedi: telefonda yer kalmamış olabilir.')}}
 function clGun(ts){const d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
