@@ -387,7 +387,7 @@ body.gece{--bg:#0e0e10;--ink:#f1f1f3;--mute:#a3a3aa;--line:#2b2b31;--soft:#1b1b2
 .cl-ch button{border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:8px 14px;font:500 14px Inter,sans-serif;cursor:pointer}
 .cl-ch button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .cl-ch .ek{border-style:dashed;color:var(--mute)}
-.cl-ay{display:flex;align-items:center;justify-content:space-between;width:100%;border:1.5px solid var(--ink);background:none;color:var(--ink);border-radius:16px;padding:12px 14px;margin:14px 0 12px;font:500 14px Inter,sans-serif;cursor:pointer;text-align:left}
+.cl-ay{display:flex;align-items:center;justify-content:space-between;width:100%;border:1.5px solid var(--ink);background:none;color:var(--ink);border-radius:16px;padding:12px 14px;margin:10px 0 12px;font:500 14px Inter,sans-serif;cursor:pointer;text-align:left}
 .cl-ay b{font-weight:700}
 .cl-ay span:last-child{color:var(--red);font-weight:600}
 .cl-bt{display:block;width:100%;border:0;border-radius:999px;padding:15px;font:600 17px Outfit,sans-serif;cursor:pointer;text-align:center;margin:0 0 10px;text-decoration:none}
@@ -476,7 +476,17 @@ body.gece{--bg:#0e0e10;--ink:#f1f1f3;--mute:#a3a3aa;--line:#2b2b31;--soft:#1b1b2
 .cl-tk button.v{border-color:var(--ink)}
 .cl-tk button.b{border-color:#d42c2c;border-width:2px}
 .cl-tk button:disabled{opacity:.35;cursor:default}
-.cl-tk svg{width:100%;height:14px}
+.cl-tk button{justify-content:center;gap:1px}
+.cl-tk button small{font-size:9.5px;font-weight:600;line-height:1}
+.cl-tk button.v,.cl-lj i{border-color:transparent}
+.cl-tk .s1,.cl-lj .s1{background:rgba(212,44,44,.14)}
+.cl-tk .s2,.cl-lj .s2{background:rgba(212,44,44,.34)}
+.cl-tk .s3,.cl-lj .s3{background:#d42c2c;color:#fff}
+.cl-tk button.b{border-color:var(--ink);border-width:2px}
+.cl-lj{display:flex;align-items:center;gap:5px;justify-content:flex-end;margin-top:10px;font-size:11px;color:var(--mute)}
+.cl-lj i{width:14px;height:14px;border-radius:4px;display:block}
+.cl-bil{border-radius:16px;background:var(--soft);padding:12px 14px;margin:14px 0 0;font-size:13.5px;line-height:1.5;color:var(--mute)}
+.cl-bil b{display:block;color:var(--ink);font:700 15px Outfit,sans-serif;margin-bottom:2px}
 .cl-bos{color:var(--mute);text-align:center;padding:18px 0;font-size:14px}
 /* dolap */
 .cl-dp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -918,7 +928,7 @@ async function soruYukle(slug,n){
 }
 
 /* ---- Çalışma: minik dağcı (veriler öğrencinin telefonunda, localStorage 'chCalis') ---- */
-const CL_DERS0=['Matematik','Geometri','Türkçe','Fizik','Kimya','Biyoloji','Tarih','Coğrafya','Felsefe','Din Kültürü','Edebiyat','Deneme'];
+const CL_DERS0=['Matematik','Geometri','Türkçe','Fizik','Kimya','Biyoloji','Tarih','Coğrafya','Edebiyat','Deneme'];
 const CL_ETK=['Soru çözdüm','Konu çalıştım','Tekrar','Deneme'];
 const CL_SAPKA=[{k:'kirmizi',ad:'Kırmızı bere'},{k:'pembe',ad:'Pembe bere',z:10},{k:'beyaz',ad:'Beyaz bere',z:30},{k:'kep',ad:'Mezuniyet kepi',z:100},{k:'tac',ad:'Taç',z:200}];
 const CL_AKS=[{k:'gozluk',ad:'Gözlük',z:5},{k:'fiyonk',ad:'Fiyonk',z:20},{k:'atki',ad:'Atkı',seri:7},{k:'gunes',ad:'Güneş gözlüğü',saat:50}];
@@ -929,6 +939,7 @@ const CL_KG=['Pt','Sa','Ça','Pe','Cu','Ct','Pz'];
 let clO=null,clTikId=0,clPer={t:'hafta',off:0},clBasTitle=document.title;
 function clOku(){let o={};try{o=JSON.parse(localStorage.getItem('chCalis')||'{}')}catch(e){}
   if(!Array.isArray(o.dersler)||!o.dersler.length)o.dersler=CL_DERS0.slice();
+  if(!o.v){o.dersler=o.dersler.filter(d=>d!=='Felsefe'&&d!=='Din Kültürü');if(!o.dersler.length)o.dersler=CL_DERS0.slice();o.v=2}
   if(!o.ders||!o.dersler.includes(o.ders))o.ders=o.dersler[0];
   o.ayar=Object.assign({c:25,m:5,u:15,t:4},o.ayar||{});o.mod=o.mod==='krono'?'krono':'pomo';
   o.ot=Array.isArray(o.ot)?o.ot:[];o.giy=Object.assign({s:'kirmizi',a:[]},o.giy||{});o.ses=o.ses||{};return o}
@@ -1009,8 +1020,8 @@ function vCalis(){const o=clOku();if(clIlerle(o,false))clYaz(o);clO=o;const ak=o
     h+=`<div class="cl-seg" role="group" aria-label="Sayaç türü"><button type="button" data-a="clmod" data-k="pomo" aria-pressed="${o.mod==='pomo'}">Pomodoro</button><button type="button" data-a="clmod" data-k="krono" aria-pressed="${o.mod==='krono'}">Kronometre</button></div>`;
     h+=clDag(`<g transform="translate(40 133) scale(1.5)">${clDagci(o.giy)}</g>`);
     h+=`<div class="cl-k">Ne çalışıyorsun?</div><div class="cl-ch">${o.dersler.map(d=>`<button type="button" data-a="clders" data-k="${esc(d)}" aria-pressed="${d===o.ders}">${esc(d)}</button>`).join('')}<button type="button" class="ek" data-a="cldersed">+ Ders</button></div>`;
-    h+=o.mod==='pomo'?`<button type="button" class="cl-ay" data-a="clayar"><span><b>${o.ayar.c} dk</b> çalışma · <b>${o.ayar.m} dk</b> mola</span><span>Ayarla</span></button>`
-      :`<p class="cl-ms" style="margin:14px 0">Süre sınırı yok. Dağcı her ${o.ayar.c} dakikada bir zirveye çıkar.</p>`;
+    h+=o.mod==='pomo'?`<div class="cl-bil"><b>Pomodoro nedir?</b>${o.ayar.c} dakika telefonu bırakıp tek işe odaklan, sonra ${o.ayar.m} dakika dinlen. Her tur bitince dağcı zirveye çıkar. ${o.ayar.t} turda bir ${o.ayar.u} dakikalık uzun mola var.</div><button type="button" class="cl-ay" data-a="clayar"><span><b>${o.ayar.c} dk</b> çalışma · <b>${o.ayar.m} dk</b> mola</span><span>Ayarla</span></button>`
+      :`<div class="cl-bil" style="margin-bottom:12px"><b>Kronometre nedir?</b>Süre sınırı yok, istediğin kadar çalış, bitince "Bitir"e dokun. Dağcı her ${o.ayar.c} dakikada bir zirveye çıkar. Mola sana kalmış.</div>`;
     h+=`<button type="button" class="cl-bt k" data-a="clbasla">Tırmanışa başla</button>`;
     h+=`<div class="cl-gr"><a href="#istatistik">${CL_IC.ist}İstatistik</a><a href="#dolap">${CL_IC.dol}Dolabım</a>${sesBtn}</div>`;
     return h}
@@ -1078,10 +1089,9 @@ function vIst(){const o=clOku(),H=clHesap(o),bug=new Date(),P=clPer;
     h+=`<div class="cl-cd"><svg viewBox="0 0 280 130" width="100%" role="img" aria-label="Günlük çalışma süreleri">${gunler.map((x,i)=>{const v=x.g?x.g.dk:0,hh=Math.max(v?6:2,v/mx*92),X=i*40+6,b=x.k===bk;
       return `<rect x="${X}" y="${104-hh}" width="28" height="${hh}" rx="6" style="fill:${b?'#d42c2c':v?'var(--ink)':'var(--line)'}"/>${v>=1?`<text x="${X+14}" y="${98-hh}" text-anchor="middle" font-size="10" font-family="Inter" style="fill:var(--mute)">${v>=60?(v/60).toFixed(1).replace('.',',')+' sa':Math.round(v)+' dk'}</text>`:''}<text x="${X+14}" y="122" text-anchor="middle" font-size="11" font-family="Inter" style="fill:${b?'#d42c2c':'var(--mute)'}">${CL_KG[i]}</text>`}).join('')}</svg></div>`}
   else{const ilk=(bas.getDay()+6)%7,bk=clGun(bug);let t=CL_KG.map(x=>`<span>${x}</span>`).join('')+'<i></i>'.repeat(ilk);
-    for(const x of gunler){const v=x.g&&x.g.dk>=1,n=x.g?x.g.z:0,gel=x.d>bug;
-      let fl='';if(n<=3)for(let j=0;j<n;j++){const fx=15-(n-1)*4+j*8;fl+=`<path d="M${fx} 13V3" stroke="currentColor" stroke-width="1"/><path d="M${fx} 3l5 2-5 2z" fill="#d42c2c"/>`}else fl=`<path d="M7 13V3" stroke="currentColor" stroke-width="1"/><path d="M7 3l5 2-5 2z" fill="#d42c2c"/><text x="15" y="12" font-size="10" font-weight="700" font-family="Inter" fill="currentColor">${n}</text>`;
-      t+=`<button type="button" class="${v?'v':''}${x.k===bk?' b':''}" data-a="clgun" data-k="${x.k}"${gel||!v?' disabled':''} aria-label="${x.d.getDate()} ${CL_AY[x.d.getMonth()]}${v?', '+clSure(x.g.dk)+', '+n+' zirve':''}"><span style="color:inherit">${x.d.getDate()}</span>${n?`<svg viewBox="0 0 30 14" aria-hidden="true">${fl}</svg>`:v?'<svg viewBox="0 0 30 14" aria-hidden="true"><circle cx="15" cy="8" r="2.5" fill="currentColor"/></svg>':''}</button>`}
-    h+=`<div class="cl-cd"><h3>Zirve takvimi</h3><div class="cl-tk">${t.replace(/<i><\/i>/g,'<span></span>')}</div><p style="color:var(--mute);font-size:12px;margin:10px 0 0">Her bayrak bir zirve. Bir güne dokun, o günün notlarını gör.</p></div>`}
+    for(const x of gunler){const dk2=x.g?x.g.dk:0,v=dk2>=1,gel=x.d>bug,sv=!v?0:dk2<60?1:dk2<150?2:3;
+      t+=`<button type="button" class="${v?'v s'+sv:''}${x.k===bk?' b':''}" data-a="clgun" data-k="${x.k}"${gel||!v?' disabled':''} aria-label="${x.d.getDate()} ${CL_AY[x.d.getMonth()]}${v?', '+clSure(dk2):''}"><span style="color:inherit;font-size:13px;font-weight:600">${x.d.getDate()}</span>${v?`<small>${dk2>=60?(dk2/60).toFixed(1).replace('.0','').replace('.',',')+' sa':Math.round(dk2)+' dk'}</small>`:''}</button>`}
+    h+=`<div class="cl-cd"><h3>Çalışma takvimi</h3><div class="cl-tk">${t.replace(/<i><\/i>/g,'<span></span>')}</div><div class="cl-lj"><span>Az</span><i class="s1"></i><i class="s2"></i><i class="s3"></i><span>Çok</span></div><p style="color:var(--mute);font-size:12px;margin:8px 0 0">Renkli günler çalıştığın günler. Dokun, o gün ne çalıştığını gör.</p></div>`}
   h+=clDersKart(dersTop);
   const sm=Math.max(...H.saat),si=H.saat.indexOf(sm);let i2=si;if(si>0&&H.saat[si-1]>=H.saat[(si+1)%24])i2=si-1;
   const hgm=Math.max(...H.hg),hgi=H.hg.indexOf(hgm);
