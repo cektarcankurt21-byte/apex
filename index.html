@@ -1073,11 +1073,20 @@ function clGuncelle(){const o=clO,ak=o&&o.ak;if(!ak||!$('#cl-t')){clearInterval(
   if(ak.f==='calis'){const yol=$('#cl-yol'),dc=$('#cl-dc'),z=o.ayar.c*60000;if(yol&&dc){const p=kr?(g%z)/z:Math.min(1,g/ak.sure),L=yol.getTotalLength(),q=yol.getPointAtLength(L*p);dc.setAttribute('transform',`translate(${q.x.toFixed(1)} ${(q.y-13).toFixed(1)}) scale(1.5)`)}
     if(kr){const k=Math.floor(g/z),e=$('#cl-kamp'),m=$('#cl-m');if(e)e.textContent=k?k+' zirve':'';if(m&&!ak.dur)m.textContent=k?k+(k>1?' zirveye':'. zirveye')+' çıktın, devam!':'Tırmanış başladı, harika gidiyorsun'}
     const m=$('#cl-m');if(m&&!ak.dur&&!kr){const p=g/ak.sure;m.textContent=p<.15?'Tırmanış başladı, harika gidiyorsun':p<.5?'Adım adım yükseliyorsun':p<.8?'Yarıyı geçtin, zirve görünüyor':'Son metreler, az kaldı!'}}}
-let clSesCtx=null;
-let clCikis=null,clEl=null,clElOk=false,clMedyaSon='';
-function clCtx(){if(!clSesCtx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;clSesCtx=new A();clCikis=clSesCtx.createGain();clCikis.connect(clSesCtx.destination)}if(clSesCtx.state==='suspended')clSesCtx.resume();return clSesCtx}
+/* ---- ses: her şey gerçek ses dosyası (WAV) olarak çalınır; kilit ekranı kartı ve arka planda çalma için gerekli ---- */
+const CL_SR=22050,CL_SUS='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQAAAAA=';
+let clMedyaSon='',clZilEl=null,clZilUrl=null;const clWav={};
+function clWavYap(buf){const d=buf.getChannelData(0),n=d.length,sr=buf.sampleRate,ab=new ArrayBuffer(44+n*2),v=new DataView(ab);let p=0;const s=t=>{for(const c of t)v.setUint8(p++,c.charCodeAt(0))};
+  s('RIFF');v.setUint32(p,36+n*2,true);p+=4;s('WAVEfmt ');v.setUint32(p,16,true);p+=4;v.setUint16(p,1,true);p+=2;v.setUint16(p,1,true);p+=2;v.setUint32(p,sr,true);p+=4;v.setUint32(p,sr*2,true);p+=4;v.setUint16(p,2,true);p+=2;v.setUint16(p,16,true);p+=2;s('data');v.setUint32(p,n*2,true);p+=4;
+  let mx=0;for(let i=0;i<n;i++)mx=Math.max(mx,Math.abs(d[i]));const k=mx>.95?.95/mx:1;for(let i=0;i<n;i++){v.setInt16(p,Math.max(-1,Math.min(1,d[i]*k))*32767,true);p+=2}
+  return URL.createObjectURL(new Blob([ab],{type:'audio/wav'}))}
+function clOff(sec){const O=window.OfflineAudioContext||window.webkitOfflineAudioContext;return O?new O(1,Math.round(CL_SR*sec),CL_SR):null}
+function clZilHazirla(){if(clZilUrl)return Promise.resolve(clZilUrl);const c=clOff(2.6);if(!c)return Promise.resolve(null);
+  [0,.75].forEach(r=>[659,784,1047].forEach((f,i)=>{const t=r+i*.16,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.55);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.6)}));
+  return c.startRendering().then(b=>clZilUrl=clWavYap(b)).catch(()=>null)}
+function clZilKilit(){try{if(!clZilEl){clZilEl=new Audio();clZilEl.preload='auto'}clZilEl.src=CL_SUS;const p=clZilEl.play();if(p)p.then(()=>clZilEl.pause()).catch(()=>{})}catch(e){}clZilHazirla()}
 function clCal(zirve){try{navigator.vibrate&&navigator.vibrate(zirve?[180,90,180,90,260]:[250,120,250])}catch(e){}
-  const c=clCtx();if(!c)return;const t=c.currentTime;(zirve?[659,784,1047]:[784,659]).forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.16);g.gain.linearRampToValueAtTime(.22,t+i*.16+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.16+.5);o.connect(g).connect(clCikis||c.destination);o.start(t+i*.16);o.stop(t+i*.16+.55)})}
+  clZilHazirla().then(u=>{if(!u)return;try{if(!clZilEl)clZilEl=new Audio();clZilEl.src=u;clZilEl.currentTime=0;clZilEl.play().catch(()=>{})}catch(e){}})}
 function clYenile(){if(location.hash==='#calis'){$('#app').innerHTML=vCalis();clKur()}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&location.hash==='#calis'){clO=clOku();if(clIlerle(clO,true)){clYaz(clO);clCal(false)}clYenile()}});
 
@@ -1125,40 +1134,44 @@ function vDolap(){const o=clOku(),H=clHesap(o);
   h+=`<h2 class="sec" style="font-size:17px;margin-top:20px">Aksesuarlar</h2><div class="cl-dp">${CL_AKS.map(it=>kart(it,'a')).join('')}</div>`;
   return h}
 
-/* ---- ortam sesleri (dosya yok, telefonda üretilir) ---- */
-const clAktif={};let clBuf=null;
-function clNb(c,t,sec){const n=c.sampleRate*sec,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);let l=0,b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
-  for(let i=0;i<n;i++){const w=Math.random()*2-1;if(t==='white')d[i]=w;else if(t==='brown'){l=(l+.02*w)/1.02;d[i]=l*3.5}else{b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;d[i]=(b0+b1+b2+b3+b4+b5+b6+w*.5362)*.11;b6=w*.115926}}return b}
-function clSesYap(k,vol){const c=clCtx();if(!c)return false;if(!clBuf)clBuf={white:clNb(c,'white',6),pink:clNb(c,'pink',6),brown:clNb(c,'brown',6)};
-  const out=c.createGain();out.gain.value=0;out.connect(clCikis);out.gain.linearRampToValueAtTime(vol,c.currentTime+1.2);const n=[],st={on:true,tm:[]};
+/* ---- ortam sesleri: telefonda bir kez üretilir, 48 sn'lik döngülü ses dosyası olarak çalınır ---- */
+const clAktif={};const CL_D=40;
+function clSesUret(k){if(clWav[k])return clWav[k];const D=CL_D,X=1.5,c=clOff(D+X);if(!c)return Promise.resolve(null);const sr=CL_SR;
+  const nb=(t,sec)=>{const n=sr*sec,b=c.createBuffer(1,n,sr),d=b.getChannelData(0);let l=0,b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;if(t==='white')d[i]=w;else if(t==='brown'){l=(l+.02*w)/1.02;d[i]=l*3.5}else{b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;d[i]=(b0+b1+b2+b3+b4+b5+b6+w*.5362)*.11;b6=w*.115926}}return b};
+  const B={white:nb('white',7),pink:nb('pink',7),brown:nb('brown',7)},R=Math.random;
   const flt=(t,f,q)=>{const x=c.createBiquadFilter();x.type=t;x.frequency.value=f;if(q)x.Q.value=q;return x},gn=v=>{const g=c.createGain();g.gain.value=v;return g};
-  const loop=(t,...fs)=>{const s=c.createBufferSource();s.buffer=clBuf[t];s.loop=true;s.start(0,Math.random()*5);n.push(s);let x=s;fs.forEach(f=>{x.connect(f);x=f});x.connect(out)};
-  const burst=(dur,f,t,g)=>{const s=c.createBufferSource();s.buffer=clBuf.white;const fl=flt(t,f,t==='bandpass'?2:0),a=c.createGain(),T=c.currentTime;a.gain.setValueAtTime(0,T);a.gain.linearRampToValueAtTime(g,T+.002);a.gain.exponentialRampToValueAtTime(.0001,T+dur);s.connect(fl).connect(a).connect(out);s.start(T,Math.random()*4);s.stop(T+dur+.05)};
-  const ton=(f,f2,dur,g)=>{const o=c.createOscillator(),a=c.createGain(),T=c.currentTime;o.frequency.setValueAtTime(f,T);o.frequency.exponentialRampToValueAtTime(f2,T+dur*.8);a.gain.setValueAtTime(0,T);a.gain.linearRampToValueAtTime(g,T+.01);a.gain.exponentialRampToValueAtTime(.0001,T+dur);o.connect(a).connect(out);o.start(T);o.stop(T+dur+.05)};
-  const rep=(fn,mn,mx)=>{const go=()=>{if(!st.on||c.state!=='running'&&document.hidden){if(st.on)st.tm.push(setTimeout(go,1000));return}fn();st.tm.push(setTimeout(go,mn+Math.random()*(mx-mn)))};st.tm.push(setTimeout(go,mn))};
-  if(k==='yagmur'){loop('pink',flt('highpass',400),flt('lowpass',5000),gn(.55));loop('brown',flt('lowpass',300),gn(.25));rep(()=>{for(let i=0;i<3;i++)if(Math.random()<.6)burst(.01+Math.random()*.03,2000+Math.random()*5000,'bandpass',.08+Math.random()*.25)},25,60)}
-  else if(k==='somine'){loop('brown',flt('lowpass',450),gn(.7));rep(()=>{const m=Math.random()<.2?3:1;for(let i=0;i<m;i++)setTimeout(()=>burst(.003+Math.random()*.02,1500+Math.random()*3000,'highpass',.15+Math.random()*.5),i*25)},40,350)}
-  else if(k==='deniz'){const g=gn(.2),f=flt('lowpass',600);loop('pink',f,g);const dal=()=>{const T=c.currentTime,u=3+Math.random()*2,d=4+Math.random()*3;g.gain.cancelScheduledValues(T);g.gain.setValueAtTime(g.gain.value,T);g.gain.linearRampToValueAtTime(.9,T+u);g.gain.linearRampToValueAtTime(.12,T+u+d);f.frequency.cancelScheduledValues(T);f.frequency.setValueAtTime(f.frequency.value,T);f.frequency.linearRampToValueAtTime(1800,T+u);f.frequency.linearRampToValueAtTime(400,T+u+d)};dal();rep(dal,7000,9500)}
-  else if(k==='orman'){const bp=flt('bandpass',500,.7);loop('white',bp,gn(.18));rep(()=>bp.frequency.linearRampToValueAtTime(300+Math.random()*700,c.currentTime+2),2000,2500);rep(()=>{const b=2800+Math.random()*1800,m=2+Math.floor(Math.random()*4);for(let i=0;i<m;i++)setTimeout(()=>ton(b+Math.random()*400,b+(Math.random()<.5?-900:900),.09+Math.random()*.06,.06),i*(90+Math.random()*60))},1200,4200)}
-  else if(k==='kafe'){const g=gn(.55);loop('brown',flt('bandpass',450,.8),g);loop('pink',flt('lowpass',1200),gn(.08));rep(()=>g.gain.linearRampToValueAtTime(.4+Math.random()*.35,c.currentTime+1.2),1300,1600);rep(()=>{const f=2200+Math.random()*1400;ton(f,f*.99,.5,.035);ton(f*2.7,f*2.68,.3,.015)},2500,7000)}
+  const loop=(t,...fs)=>{const s=c.createBufferSource();s.buffer=B[t];s.loop=true;s.start(0,R()*5);let x=s;fs.forEach(f=>{x.connect(f);x=f});x.connect(c.destination);return s};
+  const burst=(T,dur,f,t,g)=>{const s=c.createBufferSource();s.buffer=B.white;const fl=flt(t,f,t==='bandpass'?2:0),a=c.createGain();a.gain.setValueAtTime(0,T);a.gain.linearRampToValueAtTime(g,T+.002);a.gain.exponentialRampToValueAtTime(.0001,T+dur);s.connect(fl).connect(a).connect(c.destination);s.start(T,R()*5);s.stop(T+dur+.05)};
+  const ton=(T,f,f2,dur,g)=>{const o=c.createOscillator(),a=c.createGain();o.frequency.setValueAtTime(f,T);o.frequency.exponentialRampToValueAtTime(f2,T+dur*.8);a.gain.setValueAtTime(0,T);a.gain.linearRampToValueAtTime(g,T+.01);a.gain.exponentialRampToValueAtTime(.0001,T+dur);o.connect(a).connect(c.destination);o.start(T);o.stop(T+dur+.05)};
+  const her=(fn,mn,mx)=>{for(let T=mn*R();T<D+X-.6;T+=mn+R()*(mx-mn))fn(T)};
+  const katman=(mn,mx,kac,durA,durB,gA,gB,...fs)=>{const n=Math.round(sr*(D+X)),b=c.createBuffer(1,n,sr),d=b.getChannelData(0);
+    for(let T=mn*R();T<D+X-.1;T+=mn+R()*(mx-mn)){const m=kac();for(let j=0;j<m;j++){const s0=Math.round((T+j*.006)*sr),L=Math.round((durA+R()*(durB-durA))*sr),g=gA+R()*(gB-gA),k=5/L;for(let i=0;i<L&&s0+i<n;i++)d[s0+i]+=(R()*2-1)*g*Math.exp(-k*i)}}
+    const s=c.createBufferSource();s.buffer=b;let x=s;fs.forEach(f=>{x.connect(f);x=f});x.connect(c.destination);s.start(0)};
+  if(k==='yagmur'){loop('pink',flt('highpass',400),flt('lowpass',5000),gn(.55));loop('brown',flt('lowpass',300),gn(.25));katman(.03,.07,()=>(R()<.7?1:0)+(R()<.5?1:0),.012,.04,.12,.4,flt('bandpass',3500,.6))}
+  else if(k==='somine'){loop('brown',flt('lowpass',450),gn(.7));katman(.04,.35,()=>R()<.2?3:1,.003,.022,.2,.7,flt('highpass',1500))}
+  else if(k==='deniz'){const g=gn(.12),f=flt('lowpass',400);loop('pink',f,g);const P=8;for(let T=0;T<D+X;T+=P){g.gain.setValueAtTime(.12,T);g.gain.linearRampToValueAtTime(.9,T+3.5);g.gain.linearRampToValueAtTime(.12,T+P);f.frequency.setValueAtTime(400,T);f.frequency.linearRampToValueAtTime(1800,T+3.5);f.frequency.linearRampToValueAtTime(400,T+P)}}
+  else if(k==='orman'){const bp=flt('bandpass',500,.7);loop('white',bp,gn(.18));for(let T=0;T<D+X;T+=2.2)bp.frequency.linearRampToValueAtTime(300+R()*700,T+2.2);her(T=>{const b=2800+R()*1800,m=2+Math.floor(R()*4);let t=T;for(let i=0;i<m;i++){ton(t,b+R()*400,b+(R()<.5?-900:900),.09+R()*.06,.06);t+=.09+R()*.06}},1.2,4.2)}
+  else if(k==='kafe'){const g=gn(.55);loop('brown',flt('bandpass',450,.8),g);loop('pink',flt('lowpass',1200),gn(.08));for(let T=0;T<D+X;T+=1.4)g.gain.linearRampToValueAtTime(.4+R()*.35,T+1.4);her(T=>{const f=2200+R()*1400;ton(T,f,f*.99,.5,.035);ton(T,f*2.7,f*2.68,.3,.015)},2.5,7)}
   else loop('brown',flt('lowpass',900),gn(.75));
-  clAktif[k]={out,n,st};return true}
-function clElBasla(){const c=clCtx();if(!c||clElOk)return;try{if(!clEl){const d=c.createMediaStreamDestination();clEl=new Audio();clEl.srcObject=d.stream;clEl._d=d}
-  clEl.play().then(()=>{if(clElOk)return;clElOk=true;clCikis.disconnect();clCikis.connect(clEl._d)}).catch(()=>{})}catch(e){}
-  if('mediaSession' in navigator){try{navigator.mediaSession.setActionHandler('pause',()=>{Object.keys(clAktif).forEach(clSesDur);clElDur();clSesYenile()});navigator.mediaSession.setActionHandler('play',()=>{clEl&&clEl.play()})}catch(e){}}}
-function clElDur(){if(!clElOk)return;clElOk=false;try{clCikis.disconnect();clCikis.connect(clSesCtx.destination);clEl.pause()}catch(e){}if('mediaSession' in navigator)navigator.mediaSession.metadata=null;clMedyaSon=''}
-function clMedya(){if(!clElOk||!('mediaSession' in navigator)||!window.MediaMetadata)return;const o=clO||clOku(),ak=o.ak,ses=CL_SES.filter(x=>clAktif[x[0]]).map(x=>x[1]).join(' + ')+' sesi';let b,a;
+  return clWav[k]=c.startRendering().then(b=>{const d=b.getChannelData(0),n=Math.round(D*sr),x=Math.round(X*sr),o=c.createBuffer?null:null;
+    const out=new AudioBuffer({length:n,sampleRate:sr,numberOfChannels:1}),od=out.getChannelData(0);od.set(d.subarray(0,n));for(let i=0;i<x;i++){const a=i/x;od[i]=d[n+i]*(1-a)+d[i]*a}return clWavYap(out)}).catch(()=>{delete clWav[k];return null})}
+function clSesYap(k,vol){const el=new Audio();el.loop=true;el.src=CL_SUS;el.volume=vol;const p=el.play();if(p)p.catch(()=>{});const a={el,on:true};clAktif[k]=a;
+  clSesUret(k).then(u=>{if(!u||!a.on)return;el.src=u;el.loop=true;el.volume=vol;el.play().then(()=>{clMedyaSon='';clMedya()}).catch(()=>{})});clOturum();return true}
+function clOturum(){if(!('mediaSession' in navigator))return;try{const ms=navigator.mediaSession;ms.playbackState=Object.keys(clAktif).length?'playing':'none';
+  ms.setActionHandler('pause',()=>{Object.keys(clAktif).forEach(clSesDur);clSesYenile()});ms.setActionHandler('stop',()=>{Object.keys(clAktif).forEach(clSesDur);clSesYenile()});ms.setActionHandler('play',()=>{Object.values(clAktif).forEach(a=>a.el.play().catch(()=>{}))})}catch(e){}
+  if(!Object.keys(clAktif).length){try{navigator.mediaSession.metadata=null}catch(e){}clMedyaSon=''}}
+function clMedya(){if(!Object.keys(clAktif).length||!('mediaSession' in navigator)||!window.MediaMetadata)return;const o=clO||clOku(),ak=o.ak,ses=CL_SES.filter(x=>clAktif[x[0]]).map(x=>x[1]).join(' + ')+' sesi';let b,a;
   if(ak&&ak.f==='calis'){const g=clGecen(ak);if(ak.mod==='krono'){b='Dağcı tırmanıyor · '+Math.floor(g/60000)+' dk';}else{const k=Math.ceil((ak.sure-g)/60000);b=(ak.dur?'Duraklatıldı · ':'Dağcı tırmanıyor · ')+(k>1?k+' dk kaldı':'son dakika')}a=ak.ders+' · '+ses}
   else if(ak&&ak.f==='mola'){const k=Math.ceil((ak.sure-clGecen(ak))/60000);b='Mola · '+(k>1?k+' dk kaldı':'son dakika');a='Dağcı çay içiyor · '+ses}
   else if(ak&&ak.f==='zirve'){b='Zirve! Süre bitti';a='+'+o.ayar.c+' dk '+ak.ders+' · mola zamanı'}
   else if(ak&&ak.f==='mbitti'){b='Mola bitti';a='Yeni tura başlama zamanı'}
   else{b='CH Akademi · Çalışma';a=ses}
   const k=b+'|'+a;if(k===clMedyaSon)return;clMedyaSon=k;try{navigator.mediaSession.metadata=new MediaMetadata({title:b,artist:a,album:'CH Akademi',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'},{src:'icon-192.png',sizes:'192x192',type:'image/png'}]})}catch(e){}}
-function clSesDur(k){const a=clAktif[k];if(!a)return;a.st.on=false;a.st.tm.forEach(clearTimeout);const c=clSesCtx,T=c.currentTime;a.out.gain.cancelScheduledValues(T);a.out.gain.setValueAtTime(a.out.gain.value,T);a.out.gain.linearRampToValueAtTime(0,T+.5);setTimeout(()=>{a.n.forEach(x=>{try{x.stop()}catch(e){}});a.out.disconnect()},600);delete clAktif[k]}
+function clSesDur(k){const a=clAktif[k];if(!a)return;a.on=false;try{a.el.pause();a.el.removeAttribute('src');a.el.load()}catch(e){}delete clAktif[k];clOturum()}
 function clSesHtml(){const o=clOku();return `<h2>Ortam sesi</h2><p style="color:var(--mute);margin:4px 0 14px;font-size:14px">Dokun ve dinle, istersen karıştır. Kulaklıkla daha güzel.</p><div class="cl-snd">${CL_SES.map(([k,ad,al,ic])=>{const v=o.ses[k]??70,on=!!clAktif[k];return `<div><button type="button" data-a="clsesk" data-k="${k}" aria-pressed="${on}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg><b>${ad}</b><small>${al}</small></button>${on?`<div class="cl-vol"><label for="clv-${k}">Ses</label><input type="range" id="clv-${k}" data-k="${k}" min="0" max="100" step="1" value="${v}"></div>`:''}</div>`}).join('')}</div>${Object.keys(clAktif).length?`<button type="button" class="cl-bt k" style="margin-top:14px" data-a="clsesdur">Hepsini durdur</button>`:''}`}
 function clSesYenile(){const s=$('#sh .sh');if(s&&s.querySelector('.cl-snd')){const sc=s.scrollTop;s.querySelectorAll(':scope>*:not(.tut):not(.kapat)').forEach(x=>x.remove());s.insertAdjacentHTML('beforeend',clSesHtml());s.scrollTop=sc}
   const b=$('#cl-sesb');if(b)b.classList.toggle('on',Object.keys(clAktif).length>0);const sp=$('#cl-sesb span');if(sp&&b.classList.contains('cl-sb'))sp.textContent=Object.keys(clAktif).length?CL_SES.filter(x=>clAktif[x[0]]).map(x=>x[1]).join(' + ')+' çalıyor':'Ortam sesi'}
-document.addEventListener('input',e=>{const t=e.target;if(t.id&&t.id.startsWith('clv-')){const k=t.dataset.k,v=+t.value;if(clAktif[k])clAktif[k].out.gain.setTargetAtTime(v/100,clSesCtx.currentTime,.1);const o=clOku();o.ses[k]=v;clYaz(o)}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id&&t.id.startsWith('clv-')){const k=t.dataset.k,v=+t.value;if(clAktif[k])clAktif[k].el.volume=v/100;const o=clOku();o.ses[k]=v;clYaz(o)}});
 
 /* ---- sayfalar arası pencereler ---- */
 function clDersHtml(){const o=clOku();return `<h2>Dersler</h2><div class="cl-in"><label for="cl-yd" style="position:absolute;left:-9999px">Yeni ders</label><input id="cl-yd" maxlength="24" placeholder="Yeni ders adı" autocomplete="off"><button type="button" data-a="cldersek">Ekle</button></div><div>${o.dersler.map((d,i)=>`<div class="cl-dl"><span>${esc(d)}</span>${o.dersler.length>1?`<button type="button" data-a="cldersil" data-k="${i}" aria-label="${esc(d)} sil">×</button>`:''}</div>`).join('')}</div>`}
@@ -1169,7 +1182,7 @@ const CL_ADIM={c:[5,120,5],m:[1,30,1],u:[5,60,5],t:[2,8,1]};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!b.dataset.a.startsWith('cl'))return;const a=b.dataset.a,k=b.dataset.k;let o=clOku();
   if(a==='clmod'){o.mod=k;clYaz(o);clYenile()}
   else if(a==='clders'){o.ders=k;clYaz(o);document.querySelectorAll('[data-a=clders]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k))}
-  else if(a==='clbasla'){if(o.ak&&o.ak.f==='mbitti')o.ders=o.ak.ders;clBasla(o,'calis');clYaz(o);clCtx();clYenile();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(x){}}
+  else if(a==='clbasla'){if(o.ak&&o.ak.f==='mbitti')o.ders=o.ak.ders;clBasla(o,'calis');clYaz(o);clZilKilit();clYenile();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(x){}}
   else if(a==='cldur'){const ak=o.ak;if(!ak)return;if(ak.dur){ak.dur=false;ak.bas=Date.now()}else{ak.bir+=Date.now()-ak.bas;ak.dur=true}clYaz(o);clYenile()}
   else if(a==='clbitir'){const ak=o.ak;if(!ak)return;const g=clGecen(ak);
     if(ak.mod==='krono'){if(g<60000){delete o.ak;clYaz(o);clYenile();toast('1 dakikadan kısa çalışmalar kaydedilmez.');return}
@@ -1182,8 +1195,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   else if(a==='clbitti'){delete o.ak;clYaz(o);clYenile()}
   else if(a==='cletk'){const s=o.ot.find(x=>x.id===(o.ak&&o.ak.son));if(!s)return;s.etk=s.etk===k?'':k;clYaz(o);document.querySelectorAll('[data-a=cletk]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===s.etk))}
   else if(a==='clses'){pencere(clSesHtml())}
-  else if(a==='clsesk'){if(clAktif[k])clSesDur(k);else{clSesYap(k,(o.ses[k]??70)/100);clElBasla()}if(!Object.keys(clAktif).length)clElDur();else{clMedyaSon='';clMedya()}clSesYenile()}
-  else if(a==='clsesdur'){Object.keys(clAktif).forEach(clSesDur);clElDur();clSesYenile()}
+  else if(a==='clsesk'){if(clAktif[k])clSesDur(k);else clSesYap(k,(o.ses[k]??70)/100);clMedyaSon='';clMedya();clSesYenile()}
+  else if(a==='clsesdur'){Object.keys(clAktif).forEach(clSesDur);clSesYenile()}
   else if(a==='clekran'){o.ekran=!o.ekran;clYaz(o);b.setAttribute('aria-checked',o.ekran);if(!o.ekran)clUyanik(false)}
   else if(a==='cldersed'){pencere(clDersHtml());setTimeout(()=>{const i=$('#cl-yd');if(i)i.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();$('[data-a=cldersek]').click()}})},0)}
   else if(a==='cldersek'){const i=$('#cl-yd'),v=(i&&i.value||'').trim().replace(/\s+/g,' ').slice(0,24);if(!v)return;
