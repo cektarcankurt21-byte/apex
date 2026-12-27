@@ -938,7 +938,7 @@ const CL_DERS0=['Matematik','Geometri','Türkçe','Fizik','Kimya','Biyoloji','Ta
 const CL_ETK=['Soru çözdüm','Konu çalıştım','Tekrar','Deneme'];
 const CL_SAPKA=[{k:'kirmizi',ad:'Kırmızı bere'},{k:'kovboy',ad:'Kovboy şapkası',z:10},{k:'kask',ad:'Dağcı kaskı',z:20},{k:'beyaz',ad:'Beyaz bere',z:30},{k:'cicek',ad:'Çiçek tacı',z:45},{k:'kedi',ad:'Kedi kulaklı bere',z:65},{k:'sihir',ad:'Sihirbaz şapkası',z:90},{k:'pembe',ad:'Pembe bere',z:130},{k:'tac',ad:'Taç',z:160},{k:'kep',ad:'Mezuniyet kepi',z:200}];
 /* y: aynı yere takılanlar (yalnız biri giyilir) */
-const CL_AKS=[{k:'gozluk',ad:'Gözlük',z:5,y:'goz'},{k:'kupe',ad:'Küpe',z:10,y:'kulak'},{k:'kulaklik',ad:'Kulaklık',z:15,y:'kulak'},{k:'fiyonk',ad:'Fiyonk',z:20},{k:'atki',ad:'Atkı',seri:7,y:'boyun'},{k:'papyon',ad:'Papyon',z:35,y:'boyun'},{k:'kahve',ad:'Kahve',saat:25,y:'el'},{k:'canta',ad:'Sırt çantası',z:45},{k:'gunes',ad:'Güneş gözlüğü',saat:50,y:'goz'},{k:'kazma',ad:'Dağcı kazması',z:60,y:'el'},{k:'madalya',ad:'Madalya',seri:21,y:'boyun'},{k:'kus',ad:'Minik kuş',z:120}];
+const CL_AKS=[{k:'gozluk',ad:'Gözlük',z:5,y:'goz'},{k:'kulaklik',ad:'Kulaklık',z:15},{k:'fiyonk',ad:'Fiyonk',z:20},{k:'atki',ad:'Atkı',seri:7,y:'boyun'},{k:'papyon',ad:'Papyon',z:35,y:'boyun'},{k:'kahve',ad:'Kahve',saat:25,y:'el'},{k:'gunes',ad:'Güneş gözlüğü',saat:50,y:'goz'},{k:'kazma',ad:'Dağcı kazması',z:60,y:'el'},{k:'madalya',ad:'Madalya',seri:21,y:'boyun'},{k:'kus',ad:'Minik kuş',z:120}];
 const CL_AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 const CL_GUN=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
 const CL_KG=['Pt','Sa','Ça','Pe','Cu','Ct','Pz'];
@@ -992,10 +992,8 @@ const CL_SCIZ={
   sihir:`<path d="M-7.2 -4.4L-1.6 -16.4Q1.2 -20 5.4 -17Q3 -16.6 3.6 -14L7.2 -4.4Q0 -2.4 -7.2 -4.4z" fill="#4b3a9b" stroke="#fff" stroke-width=".4" stroke-linejoin="round"/><ellipse cy="-4" rx="13" ry="2.7" fill="#4b3a9b" stroke="#fff" stroke-width=".4"/><path d="M-7 -5.8Q0 -3.6 7 -5.8L7.3 -4.2Q0 -2 -7.3 -4.2z" fill="#f2b632"/>${clYildiz(-2,-8.6,1.05)}${clYildiz(2.4,-11,.85)}${clYildiz(.2,-14.4,.65)}`};
 function clDagci(g,cls){g=g||{s:'kirmizi',a:[]};const a=g.a||[],v=k=>a.includes(k),gun=v('gunes');
   let h=`<g class="${cls||''}">`;
-  if(v('canta'))h+=`<rect x="-13" y="-5" width="26" height="14.5" rx="5" fill="#2f8f5b" stroke="#111" stroke-width="1"/><path d="M-13 3.4h4M9 3.4h4" stroke="#111" stroke-width=".9"/>`;
   if(v('kulaklik'))h+=`<path d="M-10.3 1V-1A10.3 10.6 0 0 1 10.3 -1V1" fill="none" stroke="#777" stroke-width="2"/>`;
   h+=`<circle r="9" fill="#fff" stroke="#111" stroke-width="2"/>`;
-  if(v('canta'))h+=`<path d="M-7.6 4.2Q-6 6 -5.8 7.6M7.6 4.2Q6 6 5.8 7.6" stroke="#2f8f5b" stroke-width="1.8" fill="none"/>`;
   if(v('atki'))h+=`<path d="M-8 5.5q8 5 16 0v3q-8 5-16 0z" fill="#d42c2c"/><path d="M4 9l2 6 3-1-2-5.5z" fill="#d42c2c"/>`;
   if(!gun)h+=`<circle cx="-3" cy="2" r="1.4" fill="#111"/><circle cx="3" cy="2" r="1.4" fill="#111"/>`;
   h+=`<circle cx="-5.5" cy="5" r="1.6" fill="#ffb3bd"/><circle cx="5.5" cy="5" r="1.6" fill="#ffb3bd"/>`;
@@ -1007,7 +1005,6 @@ function clDagci(g,cls){g=g||{s:'kirmizi',a:[]};const a=g.a||[],v=k=>a.includes(
   if(CL_SCIZ[s])h+=CL_SCIZ[s];
   else{const c=s==='pembe'?'#ff8aa8':s==='beyaz'?'#fff':'#d42c2c',st=s==='beyaz'?' stroke="#111" stroke-width="1.2"':'';h+=`<path d="M-9 -2A9 9 0 0 1 9 -2z" fill="${c}"${st}/><circle cy="-12" r="3" fill="${c}"${st}/>`}
   if(v('kulaklik'))h+=`<rect x="-12.6" y="-2.4" width="4.4" height="7.4" rx="2" fill="#d42c2c" stroke="#111" stroke-width=".9"/><rect x="8.2" y="-2.4" width="4.4" height="7.4" rx="2" fill="#d42c2c" stroke="#111" stroke-width=".9"/>`;
-  if(v('kupe'))h+=[-9.4,9.4].map(x=>`<path d="M${x} 4v3" stroke="#c98500" stroke-width=".9"/><circle cx="${x}" cy="3.6" r="1.35" fill="#f2b632" stroke="#a86f00" stroke-width=".6"/><path d="M${x} 6Q${x+2.5} 9.4 ${x} 11Q${x-2.5} 9.4 ${x} 6z" fill="#ff8aa8" stroke="#a3122f" stroke-width=".7" stroke-linejoin="round"/>`).join('');
   if(v('fiyonk'))h+=`<g transform="translate(-6.5 -8) rotate(-15)"><path d="M0 0l-5-3.5v7zM0 0l5-3.5v7z" fill="#ff8aa8" stroke="#111" stroke-width=".8" stroke-linejoin="round"/><circle r="1.6" fill="#d42c2c"/></g>`;
   if(v('kahve'))h+=`<path d="M-18.2 1.8h6.4l-.9 8.4h-4.6z" fill="#fff" stroke="#111" stroke-width=".9" stroke-linejoin="round"/><path d="M-17.9 4.4h5.8l-.4 3.2h-5z" fill="#9a6433"/><rect x="-18.8" y=".2" width="7.6" height="2" rx=".8" fill="#d42c2c" stroke="#111" stroke-width=".7"/><path d="M-16.4 -1.4q-1-1.5 0-3M-13.6 -1.4q-1-1.5 0-3" stroke="#aaa" stroke-width=".9" fill="none" stroke-linecap="round"/>`;
   if(v('kazma'))h+=`<path d="M-14.2 -5.4V10.4" stroke="#b0702f" stroke-width="2" stroke-linecap="round"/><path d="M-19 -3.6Q-16.4 -7.6 -9.8 -6.6L-9.8 -4.4Q-15.6 -5.2 -19 -3.6z" fill="#9aa3ad" stroke="#444" stroke-width=".7" stroke-linejoin="round"/>`;
