@@ -479,7 +479,7 @@ body.gece{--bg:#0e0e10;--ink:#f1f1f3;--mute:#a3a3aa;--line:#2b2b31;--soft:#1b1b2
 /* dolap */
 .cl-dp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .cl-dp button{border:1.5px solid var(--line);border-radius:16px;padding:10px 4px;background:none;color:var(--ink);font:600 13px Outfit,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
-.cl-dp button svg{width:54px;height:44px}
+.cl-dp button svg{width:76px;height:70px}
 .cl-dp button small{font:500 11px Inter,sans-serif;color:var(--mute)}
 .cl-dp button[aria-pressed=true]{border-color:#d42c2c;background:#fff5f5}
 .gece .cl-dp button[aria-pressed=true]{background:#2a1515}
@@ -936,8 +936,9 @@ async function soruYukle(slug,n){
 /* ---- Çalışma: minik dağcı (veriler öğrencinin telefonunda, localStorage 'chCalis') ---- */
 const CL_DERS0=['Matematik','Geometri','Türkçe','Fizik','Kimya','Biyoloji','Tarih','Coğrafya','Edebiyat','Deneme'];
 const CL_ETK=['Soru çözdüm','Konu çalıştım','Tekrar','Deneme'];
-const CL_SAPKA=[{k:'kirmizi',ad:'Kırmızı bere'},{k:'pembe',ad:'Pembe bere',z:10},{k:'beyaz',ad:'Beyaz bere',z:30},{k:'kep',ad:'Mezuniyet kepi',z:100},{k:'tac',ad:'Taç',z:200}];
-const CL_AKS=[{k:'gozluk',ad:'Gözlük',z:5},{k:'fiyonk',ad:'Fiyonk',z:20},{k:'atki',ad:'Atkı',seri:7},{k:'gunes',ad:'Güneş gözlüğü',saat:50}];
+const CL_SAPKA=[{k:'kirmizi',ad:'Kırmızı bere'},{k:'kovboy',ad:'Kovboy şapkası',z:10},{k:'kask',ad:'Dağcı kaskı',z:20},{k:'beyaz',ad:'Beyaz bere',z:30},{k:'cicek',ad:'Çiçek tacı',z:45},{k:'kedi',ad:'Kedi kulaklı bere',z:65},{k:'sihir',ad:'Sihirbaz şapkası',z:90},{k:'pembe',ad:'Pembe bere',z:130},{k:'tac',ad:'Taç',z:160},{k:'kep',ad:'Mezuniyet kepi',z:200}];
+/* y: aynı yere takılanlar (yalnız biri giyilir) */
+const CL_AKS=[{k:'gozluk',ad:'Gözlük',z:5,y:'goz'},{k:'kupe',ad:'Küpe',z:10,y:'kulak'},{k:'kulaklik',ad:'Kulaklık',z:15,y:'kulak'},{k:'fiyonk',ad:'Fiyonk',z:20},{k:'atki',ad:'Atkı',seri:7,y:'boyun'},{k:'papyon',ad:'Papyon',z:35,y:'boyun'},{k:'kahve',ad:'Kahve',saat:25,y:'el'},{k:'canta',ad:'Sırt çantası',z:45},{k:'gunes',ad:'Güneş gözlüğü',saat:50,y:'goz'},{k:'kazma',ad:'Dağcı kazması',z:60,y:'el'},{k:'madalya',ad:'Madalya',seri:21,y:'boyun'},{k:'kus',ad:'Minik kuş',z:120}];
 const CL_AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 const CL_GUN=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
 const CL_KG=['Pt','Sa','Ça','Pe','Cu','Ct','Pz'];
@@ -948,7 +949,9 @@ function clOku(){let o={};try{o=JSON.parse(localStorage.getItem('chCalis')||'{}'
   if(o.v<3){if(o.ayar&&o.ayar.c===25)o.ayar.c=40;o.v=3}
   if(!o.ders||!o.dersler.includes(o.ders))o.ders=o.dersler[0];
   o.ayar=Object.assign({c:40,m:5,u:15,t:4},o.ayar||{});o.mod=o.mod==='krono'?'krono':'pomo';
-  o.ot=Array.isArray(o.ot)?o.ot:[];o.ekran=o.ekran!==false;o.giy=Object.assign({s:'kirmizi',a:[]},o.giy||{});o.ses=o.ses||{};return o}
+  o.ot=Array.isArray(o.ot)?o.ot:[];o.ekran=o.ekran!==false;o.giy=Object.assign({s:'kirmizi',a:[]},o.giy||{});o.ses=o.ses||{};
+  if(o.v<4){const z=o.ot.reduce((a,s)=>a+(s.z||0),0);o.hak=[['pembe',10],['kep',100]].filter(x=>z>=x[1]).map(x=>x[0]);o.v=4}
+  return o}
 function clYaz(o){try{localStorage.setItem('chCalis',JSON.stringify(o))}catch(e){toast('Kaydedilemedi: telefonda yer kalmamış olabilir.')}}
 function clGun(ts){const d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function clSure(dk){dk=Math.round(dk||0);const s=Math.floor(dk/60),m=dk%60;return s?(m?`${s} sa ${m} dk`:`${s} sa`):`${m} dk`}
@@ -969,29 +972,49 @@ function clHesap(o){const gun={},saat=Array(24).fill(0);let top=0,z=0;
   for(;;){const g=gun[clGun(d)];if(!g||g.dk<1)break;seri++;d.setDate(d.getDate()-1)}
   let enGun=null;for(const k of gs)if(!enGun||gun[k].dk>gun[enGun].dk)enGun=k;
   const hg=Array(7).fill(0);for(const k of gs)hg[new Date(k+'T12:00').getDay()]+=gun[k].dk;
-  return {gun,saat,top,z,seri,enSeri,enGun,hg}}
-function clKilit(it,H){if(it.z)return {ok:H.z>=it.z,txt:`${it.z} zirve`,p:`${Math.min(H.z,it.z)} / ${it.z}`};
+  return {gun,saat,top,z,seri,enSeri,enGun,hg,hak:o.hak||[]}}
+function clKilit(it,H){if(H.hak.includes(it.k))return {ok:true,txt:'',p:''};if(it.z)return {ok:H.z>=it.z,txt:`${it.z} zirve`,p:`${Math.min(H.z,it.z)} / ${it.z}`};
   if(it.seri)return {ok:H.enSeri>=it.seri,txt:`${it.seri} gün seri`,p:`${Math.min(H.enSeri,it.seri)} / ${it.seri}`};
   if(it.saat)return {ok:H.top/60>=it.saat,txt:`${it.saat} saat`,p:`${Math.floor(Math.min(H.top/60,it.saat))} / ${it.saat}`};return {ok:true,txt:'başlangıç',p:''}}
 function clAciklar(H){return [...CL_SAPKA,...CL_AKS].filter(it=>clKilit(it,H).ok).map(it=>it.k)}
 
 /* ---- çizimler ---- */
-function clDagci(g,cls){g=g||{s:'kirmizi',a:[]};const a=g.a||[],gun=a.includes('gunes');
-  let h=`<g class="${cls||''}"><circle r="9" fill="#fff" stroke="#111" stroke-width="2"/>`;
-  if(a.includes('atki'))h+=`<path d="M-8 5.5q8 5 16 0v3q-8 5-16 0z" fill="#d42c2c"/><path d="M4 9l2 6 3-1-2-5.5z" fill="#d42c2c"/>`;
+const CL_KALP='M0 3C-6 -3 -2 -8 0 -4C2 -8 6 -3 0 3Z';
+const clCicek=(x,y,c,r)=>`<g transform="translate(${x} ${y}) scale(${r||1})">${[0,72,144,216,288].map(a=>`<circle cx="0" cy="-1.7" r="1.35" fill="${c}" transform="rotate(${a})"/>`).join('')}<circle r="1.1" fill="#f2b632"/></g>`;
+const clYildiz=(x,y,r)=>`<path transform="translate(${x} ${y}) scale(${r})" d="M0 -1.6L.45 -.5 1.6 -.45 .7 .3 1 1.4 0 .8 -1 1.4 -.7 .3 -1.6 -.45 -.45 -.5Z" fill="#ffd23f"/>`;
+const CL_SCIZ={
+  kep:`<path d="M-6 -7v3.5q6 3 12 0V-7z" fill="#111" stroke="#fff" stroke-width=".5"/><path d="M-13 -8.5L0 -14l13 5.5L0 -3z" fill="#111" stroke="#fff" stroke-width=".5" stroke-linejoin="round"/><path d="M0 -8.5L9 -7v7" stroke="#d42c2c" stroke-width="1.3" fill="none"/><circle cx="9" cy=".3" r="1.3" fill="#d42c2c"/>`,
+  tac:`<path d="M-7 -6.5l-1.5-8 4.5 3.5 4-6 4 6 4.5-3.5-1.5 8z" fill="#f2b632" stroke="#c98500" stroke-width=".8" stroke-linejoin="round"/><circle cy="-9.5" r="1.1" fill="#d42c2c"/>`,
+  kovboy:`<path d="M-15.5 -8Q-11 -4.6 0 -4.6T15.5 -8Q13.5 -1.4 0 -1.4T-15.5 -8z" fill="#9a6433" stroke="#4d2f14" stroke-width=".9" stroke-linejoin="round"/><path d="M-7.2 -4.6Q-7.2 -14.6 -3.4 -15.2Q-1 -15.2 0 -13.4Q1 -15.2 3.4 -15.2Q7.2 -14.6 7.2 -4.6Q0 -3 -7.2 -4.6z" fill="#9a6433" stroke="#4d2f14" stroke-width=".9" stroke-linejoin="round"/><path d="M-7.2 -6.8Q0 -5 7.2 -6.8V-4.6Q0 -3 -7.2 -4.6z" fill="#4d2f14"/>${clYildiz(0,-5,1)}`,
+  kask:`<path d="M-9.8 -2.6A9.9 10.4 0 0 1 9.8 -2.6z" fill="#f28c28" stroke="#111" stroke-width=".9" stroke-linejoin="round"/><path d="M-4.8 -9.9Q-5.8 -6.8 -5.6 -3.4M4.8 -9.9Q5.8 -6.8 5.6 -3.4" stroke="#c0660f" stroke-width="1" fill="none"/><path d="M-10.8 -3.4H10.8V-1.6H-10.8z" fill="#c0660f" stroke="#111" stroke-width=".7" stroke-linejoin="round"/><circle cy="-7.2" r="2.8" fill="#fff3b0" stroke="#111" stroke-width="1"/><circle cy="-7.2" r="1.2" fill="#ffd23f"/>`,
+  cicek:`<path d="M-8.6 -4Q0 -10.6 8.6 -4" stroke="#3f9b57" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M-6 -7.6l-1.6-2.4 2.8 .8zM6 -7.6l1.6-2.4-2.8 .8z" fill="#3f9b57"/>${clCicek(-8,-4.6,'#ff8aa8',.95)}${clCicek(-4.3,-7,'#b79ced',1)}${clCicek(4.3,-7,'#b79ced',1)}${clCicek(8,-4.6,'#ff8aa8',.95)}${clCicek(0,-8.2,'#d42c2c',1.25)}`,
+  kedi:`<path d="M-8.6 -5L-8.8 -14.4L-1.8 -10.6zM8.6 -5L8.8 -14.4L1.8 -10.6z" fill="#8f7ad6" stroke="#111" stroke-width=".9" stroke-linejoin="round"/><path d="M-7.6 -8.6L-7.6 -12.2L-4.6 -10.4zM7.6 -8.6L7.6 -12.2L4.6 -10.4z" fill="#ffb3bd"/><path d="M-9 -2A9 9 0 0 1 9 -2z" fill="#8f7ad6"/><rect x="-9.6" y="-4" width="19.2" height="2.8" rx="1.4" fill="#b7a7ea"/>`,
+  sihir:`<path d="M-7.2 -4.4L-1.6 -16.4Q1.2 -20 5.4 -17Q3 -16.6 3.6 -14L7.2 -4.4Q0 -2.4 -7.2 -4.4z" fill="#4b3a9b" stroke="#fff" stroke-width=".4" stroke-linejoin="round"/><ellipse cy="-4" rx="13" ry="2.7" fill="#4b3a9b" stroke="#fff" stroke-width=".4"/><path d="M-7 -5.8Q0 -3.6 7 -5.8L7.3 -4.2Q0 -2 -7.3 -4.2z" fill="#f2b632"/>${clYildiz(-2,-8.6,1.05)}${clYildiz(2.4,-11,.85)}${clYildiz(.2,-14.4,.65)}`};
+function clDagci(g,cls){g=g||{s:'kirmizi',a:[]};const a=g.a||[],v=k=>a.includes(k),gun=v('gunes');
+  let h=`<g class="${cls||''}">`;
+  if(v('canta'))h+=`<rect x="-13" y="-5" width="26" height="14.5" rx="5" fill="#2f8f5b" stroke="#111" stroke-width="1"/><path d="M-13 3.4h4M9 3.4h4" stroke="#111" stroke-width=".9"/>`;
+  if(v('kulaklik'))h+=`<path d="M-10.3 1V-1A10.3 10.6 0 0 1 10.3 -1V1" fill="none" stroke="#777" stroke-width="2"/>`;
+  h+=`<circle r="9" fill="#fff" stroke="#111" stroke-width="2"/>`;
+  if(v('canta'))h+=`<path d="M-7.6 4.2Q-6 6 -5.8 7.6M7.6 4.2Q6 6 5.8 7.6" stroke="#2f8f5b" stroke-width="1.8" fill="none"/>`;
+  if(v('atki'))h+=`<path d="M-8 5.5q8 5 16 0v3q-8 5-16 0z" fill="#d42c2c"/><path d="M4 9l2 6 3-1-2-5.5z" fill="#d42c2c"/>`;
   if(!gun)h+=`<circle cx="-3" cy="2" r="1.4" fill="#111"/><circle cx="3" cy="2" r="1.4" fill="#111"/>`;
   h+=`<circle cx="-5.5" cy="5" r="1.6" fill="#ffb3bd"/><circle cx="5.5" cy="5" r="1.6" fill="#ffb3bd"/>`;
-  if(a.includes('gozluk')&&!gun)h+=`<circle cx="-3.2" cy="2" r="2.7" fill="none" stroke="#111" stroke-width="1"/><circle cx="3.2" cy="2" r="2.7" fill="none" stroke="#111" stroke-width="1"/><path d="M-.5 2h1" stroke="#111" stroke-width="1"/>`;
+  if(v('papyon'))h+=`<path d="M0 9.2L-5.6 6.4V12zM0 9.2L5.6 6.4V12z" fill="#2b5fb8" stroke="#111" stroke-width=".8" stroke-linejoin="round"/><circle cy="9.2" r="1.5" fill="#1d4488" stroke="#111" stroke-width=".6"/>`;
+  if(v('madalya'))h+=`<path d="M-5.6 6.6L-1.4 11.6H1.4L5.6 6.6" fill="none" stroke="#d42c2c" stroke-width="1.8" stroke-linejoin="round"/><circle cy="12.6" r="3.3" fill="#f2b632" stroke="#a86f00" stroke-width=".8"/><path transform="translate(0 12.7) scale(1.15)" d="M0 -1.6L.45 -.5 1.6 -.45 .7 .3 1 1.4 0 .8 -1 1.4 -.7 .3 -1.6 -.45 -.45 -.5Z" fill="#fff"/>`;
+  if(v('gozluk')&&!gun)h+=`<circle cx="-3.2" cy="2" r="2.7" fill="none" stroke="#111" stroke-width="1"/><circle cx="3.2" cy="2" r="2.7" fill="none" stroke="#111" stroke-width="1"/><path d="M-.5 2h1" stroke="#111" stroke-width="1"/>`;
   if(gun)h+=`<rect x="-6.6" y="-.2" width="5.6" height="4" rx="1.4" fill="#111"/><rect x="1" y="-.2" width="5.6" height="4" rx="1.4" fill="#111"/><path d="M-1 1h2" stroke="#111" stroke-width="1"/>`;
   const s=g.s;
-  if(s==='kep')h+=`<path d="M-6 -7v3.5q6 3 12 0V-7z" fill="#111"/><path d="M-13 -8.5L0 -14l13 5.5L0 -3z" fill="#111"/><path d="M0 -8.5L9 -7v7" stroke="#d42c2c" stroke-width="1.3" fill="none"/><circle cx="9" cy=".3" r="1.3" fill="#d42c2c"/>`;
-  else if(s==='tac')h+=`<path d="M-7 -6.5l-1.5-8 4.5 3.5 4-6 4 6 4.5-3.5-1.5 8z" fill="#f2b632" stroke="#c98500" stroke-width=".8" stroke-linejoin="round"/><circle cy="-9.5" r="1.1" fill="#d42c2c"/>`;
+  if(CL_SCIZ[s])h+=CL_SCIZ[s];
   else{const c=s==='pembe'?'#ff8aa8':s==='beyaz'?'#fff':'#d42c2c',st=s==='beyaz'?' stroke="#111" stroke-width="1.2"':'';h+=`<path d="M-9 -2A9 9 0 0 1 9 -2z" fill="${c}"${st}/><circle cy="-12" r="3" fill="${c}"${st}/>`}
-  if(a.includes('fiyonk'))h+=`<g transform="translate(-6.5 -8) rotate(-15)"><path d="M0 0l-5-3.5v7zM0 0l5-3.5v7z" fill="#ff8aa8" stroke="#111" stroke-width=".8" stroke-linejoin="round"/><circle r="1.6" fill="#d42c2c"/></g>`;
+  if(v('kulaklik'))h+=`<rect x="-12.6" y="-2.4" width="4.4" height="7.4" rx="2" fill="#d42c2c" stroke="#111" stroke-width=".9"/><rect x="8.2" y="-2.4" width="4.4" height="7.4" rx="2" fill="#d42c2c" stroke="#111" stroke-width=".9"/>`;
+  if(v('kupe'))h+=[-9.4,9.4].map(x=>`<path d="M${x} 4v3" stroke="#c98500" stroke-width=".9"/><circle cx="${x}" cy="3.6" r="1.35" fill="#f2b632" stroke="#a86f00" stroke-width=".6"/><path d="M${x} 6Q${x+2.5} 9.4 ${x} 11Q${x-2.5} 9.4 ${x} 6z" fill="#ff8aa8" stroke="#a3122f" stroke-width=".7" stroke-linejoin="round"/>`).join('');
+  if(v('fiyonk'))h+=`<g transform="translate(-6.5 -8) rotate(-15)"><path d="M0 0l-5-3.5v7zM0 0l5-3.5v7z" fill="#ff8aa8" stroke="#111" stroke-width=".8" stroke-linejoin="round"/><circle r="1.6" fill="#d42c2c"/></g>`;
+  if(v('kahve'))h+=`<path d="M-18.2 1.8h6.4l-.9 8.4h-4.6z" fill="#fff" stroke="#111" stroke-width=".9" stroke-linejoin="round"/><path d="M-17.9 4.4h5.8l-.4 3.2h-5z" fill="#9a6433"/><rect x="-18.8" y=".2" width="7.6" height="2" rx=".8" fill="#d42c2c" stroke="#111" stroke-width=".7"/><path d="M-16.4 -1.4q-1-1.5 0-3M-13.6 -1.4q-1-1.5 0-3" stroke="#aaa" stroke-width=".9" fill="none" stroke-linecap="round"/>`;
+  if(v('kazma'))h+=`<path d="M-14.2 -5.4V10.4" stroke="#b0702f" stroke-width="2" stroke-linecap="round"/><path d="M-19 -3.6Q-16.4 -7.6 -9.8 -6.6L-9.8 -4.4Q-15.6 -5.2 -19 -3.6z" fill="#9aa3ad" stroke="#444" stroke-width=".7" stroke-linejoin="round"/>`;
+  if(v('kus'))h+=`<path d="M14 9.4v1.8M16 9.4v1.8" stroke="#e07b00" stroke-width=".9" stroke-linecap="round"/><path d="M18.4 6.4l2.4-1.6-.4 3.4z" fill="#f2b632" stroke="#111" stroke-width=".6" stroke-linejoin="round"/><circle cx="15" cy="6" r="4" fill="#ffd23f" stroke="#111" stroke-width=".8"/><path d="M11.2 5.6l-2 .8 2 .9z" fill="#f28c28" stroke="#111" stroke-width=".4"/><circle cx="13.4" cy="5" r=".75" fill="#111"/><path d="M15.4 6q2.6-.6 2.6 1.2q-1.6 1.4-2.6-1.2z" fill="#f2b632"/>`;
   return h+`</g>`}
 const CL_YOL='M40 146 C70 130 80 120 100 112 S130 100 135 84 S150 60 168 22';
 function clDag(ic,yol){return `<svg class="cl-dag" viewBox="0 -24 258 174" aria-hidden="true"><path class="m" d="M10 150 L95 48 L125 82 L168 18 L248 150Z"/><path class="zr" d="M156 36 L168 18 L180 36" fill="none" stroke-width="5" stroke-linejoin="round"/>${yol!==false?`<path id="cl-yol" class="y" d="${CL_YOL}" fill="none" stroke-width="2" stroke-dasharray="3 5" opacity=".7"/>`:''}${ic}</svg>`}
-const CL_KALP='M0 3C-6 -3 -2 -8 0 -4C2 -8 6 -3 0 3Z';
 function clKalpler(x,y){return [[0,0,'#d42c2c',1.6,0],[-38,18,'#ff8a98',1.3,.6],[34,14,'#d42c2c',1.2,1.2],[-18,40,'#ff8a98',1.1,1.7]].map(([dx,dy,c,s,dl])=>`<g class="cl-hr" style="animation-delay:${dl}s"><path d="${CL_KALP}" fill="${c}" transform="translate(${x+dx} ${y+dy}) scale(${s})"/></g>`).join('')}
 const CL_IC={ist:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>',dol:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 6a2 2 0 1 1 2-2M12 6v1L3 15.5a1.5 1.5 0 0 0 1 2.5h16a1.5 1.5 0 0 0 1-2.5L12 7"/></svg>'};
 
@@ -1049,7 +1072,7 @@ function vCalis(){const o=clOku();if(clIlerle(o,false))clYaz(o);clO=o;const ak=o
     else{const uz=ak.tur%o.ayar.t===0;h+=`<button type="button" class="cl-bt k" data-a="clmola">${uz?o.ayar.u:o.ayar.m} dk ${uz?'uzun ':''}mola ver</button><button type="button" class="cl-bt o" data-a="clgec">Molayı geç, ${ak.tur+1}. tura başla</button><button type="button" class="cl-lk" data-a="clbitti">Bugünlük bu kadar</button>`}
     return h}
   if(ak.f==='mola'){let h=clBaslik(turlar());
-    h+=`<svg class="cl-dag" viewBox="0 -24 258 174" aria-hidden="true"><path d="M0 150 L60 92 L95 118 L150 70 L258 150Z" style="fill:var(--soft)"/><path class="m" d="M150 140 L178 98 L206 140Z"/><path d="M178 98V140" stroke="#d42c2c" stroke-width="3"/><g transform="translate(112 124) scale(1.5)">${clDagci(o.giy)}</g><rect x="128" y="128" width="10" height="11" rx="2" fill="#d42c2c"/><path d="M138 131q5 1 0 6" fill="none" stroke="#d42c2c" stroke-width="2"/><path class="cl-zz" d="M131 122q-3-5 0-9M135 122q-3-5 0-9" fill="none" stroke="#bbb" stroke-width="1.5"/><text class="cl-zz" x="92" y="104" font-family="Outfit" font-weight="800" font-size="13" style="fill:var(--ink)">z</text><text class="cl-zz" x="100" y="92" font-family="Outfit" font-weight="800" font-size="10" style="fill:var(--ink);animation-delay:.5s">z</text></svg>`;
+    h+=`<svg class="cl-dag" viewBox="0 -24 258 174" aria-hidden="true"><path d="M0 150 L60 92 L95 118 L150 70 L258 150Z" style="fill:var(--soft)"/><path class="m" d="M150 140 L178 98 L206 140Z"/><path d="M178 98V140" stroke="#d42c2c" stroke-width="3"/><g transform="translate(112 124) scale(1.5)">${clDagci({s:o.giy.s,a:(o.giy.a||[]).filter(x=>x!=='kahve'&&x!=='kus')})}</g><rect x="128" y="128" width="10" height="11" rx="2" fill="#d42c2c"/><path d="M138 131q5 1 0 6" fill="none" stroke="#d42c2c" stroke-width="2"/><path class="cl-zz" d="M131 122q-3-5 0-9M135 122q-3-5 0-9" fill="none" stroke="#bbb" stroke-width="1.5"/><text class="cl-zz" x="92" y="104" font-family="Outfit" font-weight="800" font-size="13" style="fill:var(--ink)">z</text><text class="cl-zz" x="100" y="92" font-family="Outfit" font-weight="800" font-size="10" style="fill:var(--ink);animation-delay:.5s">z</text></svg>`;
     h+=`<div class="cl-tm r" id="cl-t">${clMs(ak.sure-clGecen(ak))}</div><div class="cl-ms">${ak.uz?'Uzun mola · iyice dinlen':'Mola · dağcı çay içiyor'}${o.ekran?' <span class="cl-pil">☀ Ekran açık</span>':''}</div>`;
     h+=`<button type="button" class="cl-bt o" data-a="clgec">Molayı bitir, ${ak.tur+1}. tura geç</button><button type="button" class="cl-lk" data-a="clbitti">Bugünlük bu kadar</button>`;return h}
   if(ak.f==='mbitti'){let h=clBaslik(turlar());
@@ -1122,9 +1145,9 @@ function vIst(){const o=clOku(),H=clHesap(o),bug=new Date(),P=clPer;
 /* ---- dolap ---- */
 function vDolap(){const o=clOku(),H=clHesap(o);
   let h=clUst('#calis')+`<div class="lh"><h1>Dolabım</h1><p>Çalıştıkça dağcına yeni şeyler açılır.</p></div>`;
-  h+=`<svg viewBox="-34 -38 68 64" style="display:block;width:170px;margin:4px auto 10px" aria-hidden="true"><ellipse cx="0" cy="13" rx="14" ry="2.5" style="fill:var(--soft)"/><g transform="scale(1.35)">${clDagci(o.giy,'cl-bob')}</g></svg>`;
+  h+=`<svg viewBox="-34 -36 68 62" style="display:block;width:180px;margin:4px auto 10px" aria-hidden="true"><ellipse cx="0" cy="13" rx="14" ry="2.5" style="fill:var(--soft)"/><g transform="scale(1.35)">${clDagci(o.giy,'cl-bob')}</g></svg>`;
   const kart=(it,tur)=>{const k=clKilit(it,H),on=tur==='s'?o.giy.s===it.k:(o.giy.a||[]).includes(it.k),g=tur==='s'?{s:it.k,a:[]}:{s:o.giy.s,a:[it.k]};
-    return `<button type="button" data-a="clgiy" data-k="${it.k}" data-t="${tur}" aria-pressed="${on}"${k.ok?'':' class="kl" aria-disabled="true"'}><svg viewBox="-16 -20 32 30" aria-hidden="true">${clDagci(g)}</svg>${esc(it.ad)}<small>${k.ok?(on?'giyildi':'giy'):'🔒 '+k.txt+' · '+k.p}</small></button>`};
+    return `<button type="button" data-a="clgiy" data-k="${it.k}" data-t="${tur}" aria-pressed="${on}"${k.ok?'':' class="kl" aria-disabled="true"'}><svg viewBox="-20 -21 41 38" aria-hidden="true">${clDagci(g)}</svg>${esc(it.ad)}<small>${k.ok?(on?'giyildi':'giy'):'🔒 '+k.txt+'<br>'+k.p}</small></button>`};
   h+=`<h2 class="sec" style="font-size:17px">Şapkalar</h2><div class="cl-dp">${CL_SAPKA.map(it=>kart(it,'s')).join('')}</div>`;
   h+=`<h2 class="sec" style="font-size:17px;margin-top:20px">Aksesuarlar</h2><div class="cl-dp">${CL_AKS.map(it=>kart(it,'a')).join('')}</div>`;
   return h}
@@ -1162,7 +1185,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   else if(a==='clkay'){clPer.off=Math.min(0,clPer.off+(+k));$('#app').innerHTML=vIst()}
   else if(a==='clgun'){const H=clHesap(o),g=H.gun[k];if(!g)return;const d=new Date(k+'T12:00');pencere(`<h2>${d.getDate()} ${CL_AY[d.getMonth()]} ${CL_GUN[d.getDay()]}</h2><p style="color:var(--mute);margin:4px 0 10px">${clSure(g.dk)} · ${g.z} zirve</p>${clSesListe(g.l)}`)}
   else if(a==='clgiy'){if(b.classList.contains('kl')){const it=[...CL_SAPKA,...CL_AKS].find(x=>x.k===k),kk=clKilit(it,clHesap(o));toast(`${it.ad} için ${kk.txt} gerekiyor (${kk.p}).`);return}
-    if(b.dataset.t==='s')o.giy.s=k;else{let A=o.giy.a||[];if(A.includes(k))A=A.filter(x=>x!==k);else{A.push(k);if(k==='gunes')A=A.filter(x=>x!=='gozluk');if(k==='gozluk')A=A.filter(x=>x!=='gunes')}o.giy.a=A}
+    if(b.dataset.t==='s')o.giy.s=k;else{let A=o.giy.a||[];if(A.includes(k))A=A.filter(x=>x!==k);else{A.push(k);const yr=(CL_AKS.find(x=>x.k===k)||{}).y;if(yr)A=A.filter(x=>x===k||(CL_AKS.find(q=>q.k===x)||{}).y!==yr)}o.giy.a=A}
     clYaz(o);const y=scrollY;$('#app').innerHTML=vDolap();scrollTo(0,y)}
 });
 
