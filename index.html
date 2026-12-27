@@ -182,8 +182,8 @@ button{font:inherit;color:inherit}
 .ft p{margin:0;font-size:14px;color:#3a4a66;line-height:1.4}
 .ft .bt{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;margin-top:14px;border-radius:12px;background:#111;color:#fff;font-weight:600;font-size:14px}
 .ft .cv2{position:relative;width:112px;height:160px;flex:none}
-.ft .cv2 img{position:absolute;width:90px}
-.ft .cv2 .a{left:20px;top:0;transform:rotate(7deg)}.ft .cv2 .b{left:0;top:12px;transform:rotate(-5deg)}
+.ft .cv2 img{position:absolute;width:78px}
+.ft .cv2 .a{left:36px;top:-6px;transform:rotate(6deg)}.ft .cv2 .b{left:-6px;top:56px;transform:rotate(-5deg)}
 .rh{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 12px}
 .rh h2{font:800 22px Outfit,sans-serif}.rh a{font-size:14px;font-weight:600;color:var(--red);min-height:44px;display:inline-flex;align-items:center}
 .raf{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;margin:-8px -18px 18px;padding:12px 18px 8px;scrollbar-width:none}
@@ -614,12 +614,12 @@ function rafKart(x){
   return `<button class="rk" type="button" data-a="kitap" data-k="${esc(x.id)}" aria-label="${esc(x.ust+' '+x.ad)}"><div class="kw">${kapHtml(x)}${g?'<span class="pill gu">GÜNCELLENDİ</span>':x.yeni?'<span class="pill r">YENİ</span>':''}${ind?CHK:''}</div><div class="ti2">${esc(x.kisa)}${x.nokta?nkI(x.nokta):''}</div>${g?`<div class="not">${esc(g.not)}${indOku()[x.pdf]?' · yeniden indir':''}</div>`:`<div class="me">${esc(x.me)}</div>`}</button>`;
 }
 function vKitaplik(){
-  const L=kitaplar(),temel=svBul('temel'),orta=svBul('orta');
+  const L=kitaplar();
   const grp={ayt:'AYT',tyt:'TYT',apex:'APEX'},hr={ayt:'#ayt',tyt:'#tyt',apex:'#kitaplik-apex'};
   let h=ust()+`<div class="lh"><h1>Kitaplık</h1><p>PDF'leri indir, yazdır, kağıt üstünde çöz</p></div>`;
   h+=`<label class="ara"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20 16 16"/></svg><input id="ara" type="search" placeholder="Kitap ya da ünite ara: türev, parabol…" aria-label="Kitaplıkta ara" autocomplete="off"></label><div id="ars" class="ars" aria-live="polite"></div><div id="raflar">`;
-  h+=`<a class="ft" href="#ayt"><div class="tx"><span class="pill r">YENİ EKLENDİ</span><h2>AYT Matematik</h2><p>Temel Düzey eklendi<br>Artık üç seviye var<br>Tamamı ya da ünite ünite</p><span class="bt">Kitaba git <b aria-hidden="true">›</b></span></div>
-    <div class="cv2" aria-hidden="true"><img class="kimg gl a" src="${KAPAK[orta.kapak]}" alt=""><img class="kimg gl b" src="${KAPAK[temel.kapak]}" alt=""></div></a>`;
+  h+=`<a class="ft" href="#tyt"><div class="tx"><span class="pill r">YENİ EKLENDİ</span><h2>TYT Kitapları</h2><p>15 Günde Temel<br>${TYTP.soru} soruluk Problemler<br>İkisi de çözümlü</p><span class="bt">Kitaplara git <b aria-hidden="true">›</b></span></div>
+    <div class="cv2" aria-hidden="true"><img class="kimg gl a" src="${KAPAK.tytt}" alt=""><img class="kimg gl b" src="${KAPAK.tytp}" alt=""></div></a>`;
   for(const g of ['ayt','tyt','apex'])
     h+=`<div class="rh"><h2>${grp[g]}</h2><a href="${hr[g]}">Tümü ›</a></div><div class="raf">`+L.filter(x=>x.g===g).map(rafKart).join('')+`</div>`;
   return h+`</div>`;
