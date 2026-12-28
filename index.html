@@ -551,7 +551,7 @@ function yksKart(){
   else return '';
   return `<div class="yks" role="note" aria-label="YKS geri sayımı"><div>${ic}</div>${dag}</div>`;
 }
-const YENI={ust:'YENİ EKLENDİ',ad:'AYT Matematik',alt:'Temel Düzey eklendi. Temel, Orta ya da Orta Üstü: seviyeni sen seç.',href:'#ayt'};
+const YENI={ust:'YENİ EKLENDİ',ad:'TYT Kitapları',alt:'15 Günde Temel ve 500 soruluk Problemler',href:'#tyt'};
 function vAna(){
   const nA=DATA.reduce((s,f)=>s+f.konular.filter(k=>k.q).length,0)*50;
   return ust()+yksKart()+clAnaKart()+`<section class="hi"><h1>Bugün ne<br>çalışıyoruz?</h1><p>Soruları çöz, çözümleri gör, PDF'leri indir.</p></section>
